@@ -6,9 +6,7 @@
   <meta name="artifact-type" content="tool">
   <meta name="design-style" content="terracotta">
   <title>Іспанські дієслова з se та без se — Тренажер A1+</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: light;
@@ -18,7 +16,7 @@
       --surface-container-low: #f3e9dc;
       --surface-container: #ede0d0;
       --surface-container-high: #e4d4c0;
-      --surface-elevated: #fdf9f3;
+      --surface-card: #fcf8f2;
 
       /* Ink */
       --on-surface: #261b15;
@@ -27,14 +25,14 @@
       /* Borders */
       --outline: #9e8a78;
       --outline-variant: #dfd0be;
-      --primary-border: #c98a6b;
-      --tertiary-border: #b5d6c9;
-      --secondary-border: #c4b29e;
-      --error-border: #dba5a5;
+      --arch-featured-border: #c98a6b;
+      --emerald-border: #b5d6c9;
+      --btn-secondary-border: #c4b29e;
+      --error-border: #dfb3b3;
 
       /* Accents */
       --primary: #b84a24;
-      --primary-hover: #9c3c1b;
+      --primary-hover: #9e3d1c;
       --on-primary: #ffffff;
       --primary-container: #f7ebe0;
       --on-primary-container: #7d2e12;
@@ -43,13 +41,17 @@
       --tertiary-container: #e1efe9;
       --on-tertiary-container: #13473d;
       --error: #b82929;
-      --error-container: #faeaea;
-      --on-error-container: #7d1919;
       --on-error: #ffffff;
+      --error-container: #fae6e6;
+      --on-error-container: #8a1c1c;
 
-      /* Semantic & Focus */
+      /* Semantic */
       --positive: #1d6356;
+      --positive-container: #e1efe9;
+      --on-positive-container: #13473d;
       --warning: #8f6524;
+      --warning-container: #f6ebd8;
+      --on-warning-container: #694815;
       --focus: #b84a24;
 
       /* Data series */
@@ -60,16 +62,9 @@
       --data-context: #a39384;
 
       /* Fonts */
-      --font-headline: 'Cormorant Garamond', Georgia, serif;
-      --font-body: 'IBM Plex Sans', sans-serif;
-      --font-label: 'IBM Plex Sans', sans-serif;
-
-      /* Type scale (Focused Tool) */
-      --display-size: clamp(2rem, 1.4rem + 2.1vw, 3.125rem);
-      --headline-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.875rem);
-      --subhead-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
-      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
-      --label-size: 0.75rem;
+      --font-headline: 'Cormorant Garamond', serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Inter', sans-serif;
 
       /* Shape */
       --rounded: 0.375rem;
@@ -79,18 +74,24 @@
 
       /* Style effects */
       --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
-      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.08);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.07);
       --warm-hairline: 1px solid var(--outline-variant);
       --brass-gradient: linear-gradient(90deg, #d8c3b0, #b5893e, #d8c3b0);
 
-      /* Spacing scale */
+      /* Type scale (Focused Tool, stepped up slightly for Cormorant) */
+      --display-size: clamp(2.125rem, 1.5rem + 2vw, 3rem);
+      --headline-size: clamp(1.375rem, 1.15rem + 0.75vw, 1.75rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
       --space-xs: 0.25rem;
       --space-sm: 0.5rem;
       --space-md: 1rem;
       --space-lg: 1.5rem;
       --space-xl: 2.5rem;
       --space-2xl: 4rem;
-      --space-3xl: 6rem;
 
       /* Motion */
       --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -102,10 +103,10 @@
 
     /* Base reset */
     *, *::before, *::after { box-sizing: border-box; }
-    html, body { overflow-x: clip; margin: 0; padding: 0; }
-    header { position: static !important; }
-
-    body {
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
       background-color: var(--background);
       color: var(--on-surface);
       font-family: var(--font-body);
@@ -113,12 +114,8 @@
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
-
-    button, input, select, textarea {
-      font-family: inherit;
-      font-size: inherit;
-      color: inherit;
-    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
 
     :focus-visible {
       outline: 3px solid var(--focus);
@@ -127,7 +124,8 @@
 
     .page-grid {
       display: grid;
-      gap: var(--space-xl);
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
       padding: var(--space-lg);
       max-width: 1080px;
       margin: 0 auto;
@@ -135,86 +133,20 @@
     }
     .page-grid * { min-width: 0; }
 
-    /* Header / Hero */
-    .hero-header {
-      display: grid;
-      gap: var(--space-md);
-      padding-top: var(--space-sm);
+    /* Hero header */
+    .hero {
+      padding-top: var(--space-md);
+      text-align: center;
     }
-
-    .top-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-sm);
-    }
-
-    .nav-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-sm);
-    }
-
-    .nav-link {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-xs);
-      min-height: 44px;
-      padding: var(--space-xs) var(--space-md);
-      border-radius: var(--rounded-full);
-      border: 1px solid var(--secondary-border);
-      background-color: transparent;
-      color: var(--on-surface);
-      text-decoration: none;
-      font-weight: 500;
-      font-size: var(--body-size);
-      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
-    }
-
-    .nav-link:hover {
-      background-color: var(--surface-container-low);
-      border-color: var(--primary);
-    }
-
-    .kicker-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: var(--space-sm);
-    }
-
-    .latin-tag {
+    .hero-kicker {
       font-family: var(--font-label);
       font-size: var(--label-size);
       font-weight: 700;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      padding: var(--space-xs) var(--space-md);
-      border-radius: var(--rounded-full);
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-xs);
+      color: var(--primary);
+      margin: 0 0 var(--space-sm);
     }
-
-    .badge-emerald {
-      background-color: var(--tertiary-container);
-      color: var(--on-tertiary-container);
-      border: 1px solid var(--tertiary-border);
-    }
-
-    .badge-terracotta {
-      background-color: var(--primary-container);
-      color: var(--on-primary-container);
-      border: 1px solid var(--primary-border);
-    }
-
-    .badge-neutral {
-      background-color: var(--surface-container);
-      color: var(--on-surface-variant);
-      border: 1px solid var(--outline-variant);
-    }
-
     .title {
       font-family: var(--font-headline);
       font-weight: 600;
@@ -222,34 +154,32 @@
       line-height: 1.06;
       letter-spacing: -0.01em;
       color: var(--on-surface);
-      margin: 0;
+      margin: 0 auto var(--space-sm);
+      max-width: 18ch;
     }
-
     .title em {
       font-style: italic;
       color: var(--primary);
     }
-
-    .hero-lede {
-      margin: 0;
-      max-width: 65ch;
+    .hero-sub {
       color: var(--on-surface-variant);
-      font-size: var(--subhead-size);
-      line-height: 1.5;
+      max-width: 58ch;
+      margin: 0 auto;
+      font-size: var(--body-size);
     }
 
     .ornament-rule {
       display: flex;
       align-items: center;
       gap: var(--space-sm);
-      margin-block: var(--space-xs);
+      margin-block: var(--space-lg) var(--space-md);
       color: var(--secondary);
       font-family: var(--font-label);
       font-size: var(--label-size);
-      font-weight: 600;
-      letter-spacing: 0.04em;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
     }
-
     .ornament-rule::before,
     .ornament-rule::after {
       content: "";
@@ -258,364 +188,423 @@
       background: var(--brass-gradient);
     }
 
-    /* Arch Summary Cards */
-    .metrics-grid {
+    /* Arch metric row */
+    .metrics-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: var(--space-md);
     }
-
     .arch-card {
-      background-color: var(--surface-container-low);
-      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
       border-radius: var(--rounded-arch);
       padding: var(--space-lg) var(--space-md) var(--space-md);
       text-align: center;
       box-shadow: var(--soft-shadow);
-      display: grid;
-      gap: var(--space-xs);
-      align-content: center;
     }
-
     .arch-card.is-featured {
-      background-color: var(--primary-container);
-      border-color: var(--primary-border);
+      background: var(--primary-container);
+      border-color: var(--arch-featured-border);
     }
-
     .arch-label {
+      font-family: var(--font-label);
       font-size: var(--label-size);
-      font-weight: 600;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
       color: var(--on-surface-variant);
+      margin: 0 0 var(--space-xs);
     }
-
     .arch-value {
       font-family: var(--font-headline);
       font-weight: 600;
-      font-size: clamp(1.85rem, 1.5rem + 1vw, 2.5rem);
-      line-height: 1.05;
+      font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      line-height: 1.1;
+      font-variant-numeric: lining-nums tabular-nums;
       color: var(--on-surface);
-      font-variant-numeric: tabular-nums;
+      margin: 0 0 var(--space-xs);
     }
-
     .arch-caption {
-      font-size: var(--label-size);
+      font-size: 0.8125rem;
       font-weight: 600;
       color: var(--tertiary);
-    }
-
-    /* Section Containers */
-    .study-section {
-      display: grid;
-      gap: var(--space-lg);
-      padding-top: var(--space-md);
-    }
-
-    .section-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: var(--space-md);
-      border-bottom: var(--warm-hairline);
-      padding-bottom: var(--space-md);
-    }
-
-    .section-title {
-      font-family: var(--font-headline);
-      font-weight: 600;
-      font-size: clamp(1.625rem, 1.35rem + 0.9vw, 2.25rem);
-      line-height: 1.12;
       margin: 0;
-      color: var(--on-surface);
     }
 
-    .section-title em {
-      font-style: italic;
-      color: var(--primary);
+    /* Workspace switcher */
+    .mode-switcher-wrap {
+      display: flex;
+      justify-content: center;
     }
-
-    .section-desc {
-      margin: var(--space-xs) 0 0;
+    .mode-switcher {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      padding: var(--space-xs);
+      border-radius: var(--rounded-full);
+      border: var(--warm-hairline);
+    }
+    .mode-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border: none;
+      border-radius: var(--rounded-full);
+      background: transparent;
       color: var(--on-surface-variant);
-      max-width: 65ch;
+      font-size: var(--body-size);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-in-out),
+                  color var(--dur-short) var(--ease-in-out),
+                  box-shadow var(--dur-short) var(--ease-in-out);
+    }
+    .mode-btn:hover {
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+    }
+    .mode-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--soft-shadow);
     }
 
-    /* Buttons */
+    /* Shared Buttons & Badges */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: var(--space-xs);
+      gap: var(--space-sm);
       min-height: 44px;
-      padding: var(--space-xs) var(--space-lg);
+      padding: var(--space-sm) var(--space-lg);
       border-radius: var(--rounded-full);
-      border: 1px solid transparent;
+      font-size: 0.9375rem;
       font-weight: 600;
-      font-size: var(--body-size);
       cursor: pointer;
-      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
-      text-decoration: none;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
     }
-
-    .btn:active {
-      transform: translateY(1px);
-    }
-
+    .btn:active { transform: translateY(1px); }
     .btn:disabled {
-      opacity: 0.45;
+      opacity: 0.48;
       cursor: not-allowed;
       transform: none;
     }
-
     .btn-primary {
-      background-color: var(--primary);
+      background: var(--primary);
       color: var(--on-primary);
     }
-
     .btn-primary:hover:not(:disabled) {
-      background-color: var(--primary-hover);
+      background: var(--primary-hover);
+      box-shadow: var(--soft-shadow);
+    }
+    .btn-secondary {
+      background: var(--surface-card);
+      color: var(--on-surface);
+      border-color: var(--btn-secondary-border);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-low);
+    }
+    .btn-emerald {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--emerald-border);
+    }
+    .btn-emerald:hover:not(:disabled) {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .btn-emerald.is-selected {
+      background: var(--tertiary);
+      color: var(--on-primary);
+      border-color: var(--tertiary);
+    }
+    .btn-amber {
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+      border-color: var(--outline-variant);
+    }
+    .btn-amber.is-selected {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
     }
 
-    .btn-secondary {
-      background-color: transparent;
-      border-color: var(--secondary-border);
+    .badge-emerald {
+      display: inline-flex;
+      align-items: center;
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--emerald-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .badge-terracotta {
+      display: inline-flex;
+      align-items: center;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--arch-featured-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .section-panel {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .section-panel[hidden] {
+      display: none !important;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm) var(--space-md);
+      border-bottom: var(--warm-hairline);
+      padding-bottom: var(--space-sm);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      line-height: 1.15;
+      margin: 0;
       color: var(--on-surface);
     }
-
-    .btn-secondary:hover:not(:disabled) {
-      background-color: var(--surface-container-low);
-      border-color: var(--primary);
+    .section-desc {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
     }
 
-    .btn-tertiary {
-      background-color: var(--tertiary-container);
-      border-color: var(--tertiary-border);
-      color: var(--on-tertiary-container);
-    }
-
-    .btn-tertiary:hover:not(:disabled) {
-      background-color: var(--surface-container-high);
-    }
-
-    .btn-sm {
-      min-height: 44px;
-      padding: var(--space-xs) var(--space-md);
-      font-size: 0.875rem;
-    }
-
-    /* Controls Toolbar */
-    .toolbar-panel {
-      background-color: var(--surface-container-low);
+    /* Flashcards workspace */
+    .flashcard-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
       border: var(--warm-hairline);
       border-radius: var(--rounded-lg);
       padding: var(--space-md);
+    }
+    .filter-group {
       display: flex;
       flex-wrap: wrap;
-      align-items: end;
-      justify-content: space-between;
-      gap: var(--space-md);
+      align-items: center;
+      gap: var(--space-sm);
     }
-
-    .control-group {
-      display: grid;
-      gap: var(--space-xs);
-    }
-
-    .control-label {
-      font-size: var(--label-size);
-      font-weight: 600;
-      color: var(--on-surface-variant);
-    }
-
-    .segmented {
-      display: inline-flex;
-      flex-wrap: wrap;
-      background-color: var(--surface-container);
-      border: var(--warm-hairline);
-      border-radius: var(--rounded-full);
-      padding: var(--space-xs);
-      gap: var(--space-xs);
-    }
-
-    .seg-btn {
+    .chip-btn {
       min-height: 44px;
       padding: var(--space-xs) var(--space-md);
       border-radius: var(--rounded-full);
-      border: none;
-      background-color: transparent;
-      color: var(--on-surface-variant);
-      font-weight: 600;
-      font-size: 0.875rem;
-      cursor: pointer;
-      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
-    }
-
-    .seg-btn[aria-pressed="true"] {
-      background-color: var(--surface-elevated);
-      color: var(--on-surface);
-      box-shadow: var(--soft-shadow);
-    }
-
-    .select-control {
-      min-height: 44px;
-      padding: var(--space-xs) var(--space-lg) var(--space-xs) var(--space-md);
-      border-radius: var(--rounded);
-      border: 1px solid var(--outline);
-      background-color: var(--surface-elevated);
-      color: var(--on-surface);
-      font-weight: 500;
-      cursor: pointer;
-    }
-
-    /* Flashcard Stage */
-    .flashcard-stage {
-      display: grid;
-      gap: var(--space-md);
-    }
-
-    .flashcard-shell {
-      perspective: 1200px;
-    }
-
-    .flashcard {
-      width: 100%;
-      min-height: 320px;
-      background-color: var(--surface-elevated);
       border: 1px solid var(--outline-variant);
-      border-radius: var(--rounded-lg);
-      box-shadow: var(--soft-shadow);
-      padding: var(--space-xl);
-      display: grid;
-      gap: var(--space-md);
-      align-content: space-between;
+      background: var(--surface-card);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      font-weight: 600;
       cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .chip-btn:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .chip-btn.is-active {
+      background: var(--on-surface);
+      color: var(--background);
+      border-color: var(--on-surface);
+    }
+
+    .flashcard-stage {
+      perspective: 1200px;
+      max-width: 760px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .flashcard-btn {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: none;
+      background: transparent;
       text-align: left;
-      transition: box-shadow var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+      cursor: pointer;
+      border-radius: var(--rounded-lg);
     }
-
-    .flashcard:hover {
+    .flashcard-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      transform-style: preserve-3d;
+      transition: transform var(--dur-long) var(--ease-out);
+    }
+    .flashcard-btn.is-flipped .flashcard-inner {
+      transform: rotateY(180deg);
+    }
+    .flashcard-face {
+      grid-area: 1 / 1;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--surface-card);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      min-height: 310px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-lg);
       box-shadow: var(--soft-shadow-raised);
-      border-color: var(--primary-border);
     }
-
-    .flashcard.is-flipped {
-      background-color: var(--surface-container-low);
-      border-color: var(--primary-border);
+    .flashcard-face-back {
+      transform: rotateY(180deg);
+      background: var(--surface-container-low);
     }
-
-    .card-top-meta {
+    .flashcard-top {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: var(--space-sm);
     }
-
-    .card-counter {
+    .flashcard-counter {
+      font-family: var(--font-label);
       font-size: var(--label-size);
-      font-weight: 600;
+      font-weight: 700;
       color: var(--on-surface-variant);
       font-variant-numeric: tabular-nums;
     }
-
-    .card-main {
+    .flashcard-front-body {
       display: grid;
       gap: var(--space-md);
-      padding-block: var(--space-sm);
+      text-align: center;
+      padding-block: var(--space-md);
     }
-
-    .card-verb-display {
-      font-family: var(--font-headline);
-      font-weight: 600;
-      font-size: clamp(2rem, 1.5rem + 2vw, 3.25rem);
-      line-height: 1.08;
-      color: var(--on-surface);
-      margin: 0;
+    .pair-display {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      align-items: stretch;
     }
-
-    .card-translation-display {
-      font-family: var(--font-headline);
-      font-weight: 600;
-      font-size: clamp(1.5rem, 1.25rem + 1vw, 2.125rem);
-      line-height: 1.2;
-      color: var(--primary);
-      margin: 0;
-    }
-
-    .card-synonym {
-      margin: 0;
-      font-size: var(--body-size);
-      color: var(--on-surface-variant);
-      font-style: italic;
-    }
-
-    .card-examples {
+    .verb-pillar {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg) var(--space-md);
       display: grid;
       gap: var(--space-xs);
-      background-color: var(--surface-elevated);
-      border-left: 3px solid var(--tertiary);
-      padding: var(--space-sm) var(--space-md);
-      border-radius: 0 var(--rounded) var(--rounded) 0;
+      align-content: center;
     }
-
-    .card-example-line {
-      margin: 0;
-      font-size: var(--body-size);
-      color: var(--on-surface);
+    .verb-pillar.with-se {
+      background: var(--primary-container);
+      border-color: var(--arch-featured-border);
     }
-
-    .card-contrast-note {
-      margin: 0;
-      padding-top: var(--space-sm);
-      border-top: var(--warm-hairline);
-      font-size: 0.875rem;
+    .verb-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
       color: var(--on-surface-variant);
     }
-
-    /* Pair mode split grid inside card */
-    .pair-split {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
-      gap: var(--space-lg);
+    .verb-pillar.with-se .verb-tag {
+      color: var(--on-primary-container);
     }
-
-    .pair-half {
+    .verb-word {
+      font-family: var(--font-headline);
+      font-size: clamp(1.75rem, 1.35rem + 1.5vw, 2.5rem);
+      font-weight: 600;
+      line-height: 1.1;
+      color: var(--on-surface);
+      word-break: break-word;
+    }
+    .single-display {
       display: grid;
       gap: var(--space-sm);
-      align-content: start;
-      padding: var(--space-md);
-      border-radius: var(--rounded);
-      background-color: var(--surface-elevated);
-      border: var(--warm-hairline);
+      justify-items: center;
     }
-
-    .pair-half.is-se {
-      border-color: var(--primary-border);
-      background-color: var(--primary-container);
-    }
-
-    .pair-half.is-no-se {
-      border-color: var(--tertiary-border);
-      background-color: var(--tertiary-container);
-    }
-
-    .pair-half-verb {
+    .single-word {
       font-family: var(--font-headline);
+      font-size: clamp(2.25rem, 1.6rem + 2.2vw, 3.25rem);
       font-weight: 600;
-      font-size: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
-      line-height: 1.1;
-      margin: 0;
+      line-height: 1.08;
       color: var(--on-surface);
     }
 
-    .card-footer-hint {
+    .flashcard-back-body {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .translation-block {
+      background: var(--surface-card);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .translation-block.with-se {
+      border-left: 4px solid var(--primary);
+    }
+    .translation-block.without-se {
+      border-left: 4px solid var(--tertiary);
+    }
+    .translation-head {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
+      align-items: baseline;
       gap: var(--space-sm);
-      font-size: var(--label-size);
+    }
+    .translation-verb {
+      font-family: var(--font-headline);
+      font-size: 1.375rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .translation-uk {
+      font-size: 1.0625rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .translation-examples {
+      margin: var(--space-xs) 0 0;
+      padding-left: var(--space-md);
       color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+    .translation-examples li + li {
+      margin-top: var(--space-xs);
+    }
+
+    .flashcard-hint-bar {
+      text-align: center;
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      font-weight: 500;
     }
 
     .flashcard-actions {
@@ -624,388 +613,335 @@
       align-items: center;
       justify-content: space-between;
       gap: var(--space-md);
+      max-width: 760px;
+      width: 100%;
+      margin: 0 auto;
     }
-
-    .action-cluster {
+    .nav-btns, .status-btns {
       display: flex;
       flex-wrap: wrap;
       gap: var(--space-sm);
     }
 
-    /* Quick Pair Jump Strip */
-    .pair-index-wrap {
-      display: grid;
+    .deck-dots {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
       gap: var(--space-sm);
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .deck-dot {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-card);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .deck-dot:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .deck-dot.is-known {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--emerald-border);
+    }
+    .deck-dot.is-current {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
     }
 
-    .pair-index-title {
-      font-size: var(--label-size);
+    .empty-state {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      text-align: center;
+      display: grid;
+      gap: var(--space-md);
+      justify-items: center;
+    }
+
+    /* Practical exercises workspace */
+    .exercise-score-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .score-pill-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .score-pill-name {
+      font-size: 0.875rem;
       font-weight: 600;
       color: var(--on-surface-variant);
-      margin: 0;
     }
-
-    .pair-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-sm);
-    }
-
-    .pair-chip {
-      min-height: 44px;
-      padding: var(--space-xs) var(--space-md);
-      border-radius: var(--rounded-full);
-      border: 1px solid var(--outline-variant);
-      background-color: var(--surface-container-low);
+    .score-pill-val {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
       color: var(--on-surface);
-      font-size: 0.875rem;
-      font-weight: 500;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-xs);
-      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
     }
 
-    .pair-chip:hover {
-      background-color: var(--surface-container);
-      border-color: var(--primary);
-    }
-
-    .pair-chip.is-active {
-      background-color: var(--primary-container);
-      border-color: var(--primary);
-      color: var(--on-primary-container);
-      font-weight: 600;
-    }
-
-    .mastery-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: var(--rounded-full);
-      background-color: var(--outline);
-      display: inline-block;
-      flex-shrink: 0;
-    }
-
-    .mastery-dot.is-partial {
-      background-color: var(--secondary);
-    }
-
-    .mastery-dot.is-full {
-      background-color: var(--tertiary);
-    }
-
-    /* Section 2: Practice Exercises */
-    .exercise-band {
-      background-color: var(--surface-container-low);
+    .exercise-card {
+      background: var(--surface-card);
       border: var(--warm-hairline);
       border-radius: var(--rounded-lg);
       padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
       display: grid;
       gap: var(--space-lg);
-      box-shadow: var(--soft-shadow);
     }
-
-    .exercise-head {
+    .exercise-header {
       display: flex;
       flex-wrap: wrap;
-      align-items: flex-start;
+      align-items: baseline;
       justify-content: space-between;
-      gap: var(--space-md);
+      gap: var(--space-sm) var(--space-md);
       border-bottom: var(--warm-hairline);
       padding-bottom: var(--space-md);
     }
-
     .exercise-title {
       font-family: var(--font-headline);
-      font-weight: 600;
       font-size: var(--headline-size);
-      line-height: 1.18;
+      font-weight: 600;
       margin: 0;
       color: var(--on-surface);
     }
-
     .exercise-subtitle {
       margin: var(--space-xs) 0 0;
       color: var(--on-surface-variant);
-      max-width: 65ch;
+      font-size: 0.9375rem;
     }
-
-    .score-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-xs);
+    .exercise-result-badge {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
       padding: var(--space-xs) var(--space-md);
       border-radius: var(--rounded-full);
-      background-color: var(--surface-container);
-      border: var(--warm-hairline);
-      font-size: 0.875rem;
-      font-weight: 600;
+      background: var(--surface-container);
       color: var(--on-surface);
-      font-variant-numeric: tabular-nums;
+    }
+    .exercise-result-badge.is-perfect {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
     }
 
-    .score-pill.is-perfect {
-      background-color: var(--tertiary-container);
-      border-color: var(--tertiary-border);
-      color: var(--on-tertiary-container);
-    }
-
-    /* Exercise 1: Choice items */
-    .ex-list {
+    .question-list {
       display: grid;
       gap: var(--space-md);
     }
-
-    .ex-item {
-      background-color: var(--surface-elevated);
-      border: 1px solid var(--outline-variant);
+    .question-item {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
       border-radius: var(--rounded);
       padding: var(--space-md);
       display: grid;
-      gap: var(--space-sm);
-      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+      gap: var(--space-md);
+      transition: background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .question-item.status-correct {
+      background: var(--positive-container);
+      border-color: var(--emerald-border);
+    }
+    .question-item.status-wrong {
+      background: var(--error-container);
+      border-color: var(--error-border);
+    }
+    .question-item.status-blank {
+      background: var(--warning-container);
+      border-color: var(--outline-variant);
     }
 
-    .ex-item.is-correct {
-      background-color: var(--tertiary-container);
-      border-color: var(--tertiary);
-    }
-
-    .ex-item.is-incorrect {
-      background-color: var(--error-container);
-      border-color: var(--error);
-    }
-
-    .ex-item-row {
+    .question-top {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
       gap: var(--space-md);
     }
-
-    .ex-sentence {
+    .question-fieldset {
+      border: none;
       margin: 0;
-      font-size: var(--body-size);
-      color: var(--on-surface);
-      flex: 1 1 320px;
+      padding: 0;
+      display: grid;
+      gap: var(--space-sm);
+      width: 100%;
     }
-
-    .ex-num {
+    .question-prompt {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      padding: 0;
+      margin: 0;
+      line-height: 1.5;
+    }
+    .q-num {
+      font-family: var(--font-label);
       font-weight: 700;
-      color: var(--secondary);
+      color: var(--primary);
       margin-right: var(--space-xs);
       font-variant-numeric: tabular-nums;
     }
-
-    .ex-blank-pill {
-      display: inline-block;
-      min-width: 90px;
-      text-align: center;
-      border-bottom: 2px solid var(--outline);
-      padding-inline: var(--space-xs);
+    .q-pair-tag {
       font-weight: 600;
-      color: var(--primary);
+      color: var(--on-surface-variant);
+      margin-left: var(--space-xs);
+    }
+    .q-status-tag {
+      flex-shrink: 0;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .q-status-tag.correct {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .q-status-tag.wrong {
+      background: var(--error);
+      color: var(--on-error);
+    }
+    .q-status-tag.blank {
+      background: var(--secondary);
+      color: var(--on-primary);
     }
 
-    .choice-group {
+    .options-row {
       display: flex;
       flex-wrap: wrap;
       gap: var(--space-sm);
     }
-
-    .choice-btn {
-      min-height: 44px;
-      padding: var(--space-xs) var(--space-md);
-      border-radius: var(--rounded-full);
-      border: 1px solid var(--outline);
-      background-color: var(--surface-container-low);
-      color: var(--on-surface);
-      font-weight: 500;
-      cursor: pointer;
-      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
-    }
-
-    .choice-btn:hover {
-      border-color: var(--primary);
-      background-color: var(--surface-container);
-    }
-
-    .choice-btn[aria-pressed="true"] {
-      background-color: var(--primary);
-      border-color: var(--primary);
-      color: var(--on-primary);
-      font-weight: 600;
-    }
-
-    .ex-status {
-      font-size: var(--label-size);
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-
-    .ex-status.ok { color: var(--on-tertiary-container); }
-    .ex-status.bad { color: var(--on-error-container); }
-
-    /* Exercise 2: Conjugation Grid */
-    .ex2-grid {
+    .options-grid-4 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
-      gap: var(--space-md);
-    }
-
-    .ex2-label {
-      display: block;
-      font-size: var(--body-size);
-      color: var(--on-surface);
-      line-height: 1.5;
-    }
-
-    .ex2-prompt-verb {
-      font-weight: 600;
-      color: var(--secondary);
-      white-space: nowrap;
-    }
-
-    .ex2-input-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
       gap: var(--space-sm);
     }
-
-    .text-input {
-      width: 100%;
+    .opt-btn {
       min-height: 44px;
-      padding: var(--space-xs) var(--space-md);
+      padding: var(--space-sm) var(--space-md);
       border-radius: var(--rounded);
-      border: 1px solid var(--outline);
-      background-color: var(--surface-container-low);
-      color: var(--on-surface);
-      font-weight: 500;
-      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
-    }
-
-    .text-input:focus {
-      border-color: var(--primary);
-      background-color: var(--surface-elevated);
-    }
-
-    /* Exercise 3: Spanish Cloze Stories */
-    .story-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
-      gap: var(--space-lg);
-    }
-
-    .story-card {
-      background-color: var(--surface-elevated);
       border: 1px solid var(--outline-variant);
-      border-radius: var(--rounded);
-      padding: var(--space-lg);
-      display: grid;
-      gap: var(--space-md);
-      align-content: start;
-    }
-
-    .story-title {
-      font-family: var(--font-headline);
-      font-weight: 600;
-      font-size: 1.375rem;
-      margin: 0;
-      color: var(--primary);
-    }
-
-    .story-body {
-      margin: 0;
-      line-height: 2.25;
+      background: var(--surface-card);
       color: var(--on-surface);
-    }
-
-    .cloze-select {
-      min-height: 38px;
-      padding: 2px var(--space-sm);
-      border-radius: var(--rounded);
-      border: 1px solid var(--outline);
-      background-color: var(--surface-container-low);
-      color: var(--on-surface);
+      font-size: 0.9375rem;
       font-weight: 600;
       cursor: pointer;
-      vertical-align: baseline;
-      margin-inline: 2px;
+      text-align: center;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .opt-btn:hover {
+      background: var(--surface-container);
+    }
+    .opt-btn.is-selected {
+      background: var(--on-surface);
+      color: var(--background);
+      border-color: var(--on-surface);
+      box-shadow: var(--soft-shadow);
     }
 
-    .cloze-select.is-correct {
-      background-color: var(--tertiary-container);
-      border-color: var(--tertiary);
-      color: var(--on-tertiary-container);
+    .input-field-wrap {
+      display: grid;
+      gap: var(--space-xs);
+      max-width: 340px;
     }
-
-    .cloze-select.is-incorrect {
-      background-color: var(--error-container);
-      border-color: var(--error);
-      color: var(--on-error-container);
+    .input-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .text-input {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--surface-card);
+      color: var(--on-surface);
+      font-size: 1rem;
+      font-weight: 500;
+      width: 100%;
+    }
+    .text-input:focus {
+      outline: 3px solid var(--focus);
+      outline-offset: 1px;
     }
 
     .exercise-actions {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
-      gap: var(--space-md);
+      gap: var(--space-sm);
       padding-top: var(--space-sm);
+      border-top: var(--warm-hairline);
     }
-
-    .feedback-inline {
-      font-weight: 600;
-      font-size: var(--body-size);
-      color: var(--on-surface-variant);
-      min-height: 1.5em;
-    }
-
-    .feedback-inline.is-ok { color: var(--tertiary); }
-    .feedback-inline.is-warn { color: var(--primary); }
 
     /* Footer */
-    .page-footer {
+    .site-footer {
       border-top: var(--warm-hairline);
-      padding-top: var(--space-lg);
+      padding-top: var(--space-md);
       padding-bottom: var(--space-xl);
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
       justify-content: space-between;
-      gap: var(--space-md);
+      gap: var(--space-sm);
       color: var(--on-surface-variant);
-      font-size: 0.875rem;
+      font-size: 0.8125rem;
     }
 
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
-    }
-
+    /* Responsive adjustments */
     @media (max-width: 640px) {
       .page-grid {
         padding: var(--space-md);
-        gap: var(--space-lg);
+        gap: var(--space-md);
       }
-      .flashcard {
+      .metrics-row,
+      .exercise-score-strip,
+      .pair-display {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .flashcard-face {
         padding: var(--space-lg) var(--space-md);
-        min-height: 280px;
+        min-height: 260px;
       }
-      .exercise-band {
-        padding: var(--space-md);
+      .mode-switcher {
+        width: 100%;
+        border-radius: var(--rounded-lg);
+      }
+      .mode-btn {
+        flex: 1 1 100%;
+        justify-content: center;
+      }
+      .flashcard-actions {
+        justify-content: center;
       }
     }
 
@@ -1015,1460 +951,1407 @@
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
       }
+      .flashcard-btn.is-flipped .flashcard-inner {
+        transform: none;
+      }
+      .flashcard-btn:not(.is-flipped) .flashcard-face-back {
+        display: none;
+      }
+      .flashcard-btn.is-flipped .flashcard-face-front {
+        display: none;
+      }
+      .flashcard-face-back {
+        transform: none;
+      }
     }
   </style>
 </head>
 <body>
-  <main class="page-grid">
-    <header class="hero-header">
-      <div class="top-bar">
-        <div class="kicker-row">
-          <span class="latin-tag badge-emerald">Español A1+</span>
-          <span class="latin-tag badge-terracotta">sin se / con se</span>
-        </div>
-        <nav class="nav-pills" aria-label="Навігація розділами">
-          <a class="nav-link" href="#flashcards-section">1. Картки</a>
-          <a class="nav-link" href="#practice-section">2. Вправи</a>
-          <button type="button" class="btn btn-secondary btn-sm" id="reset-all-btn" onclick="handleResetAll(this)">Скинути прогрес</button>
-        </nav>
-      </div>
-
-      <h1 class="title">Іспанські дієслова <em>з se</em> та без se</h1>
-      <p class="hero-lede">
-        Інтерактивний тренажер для запам’ятовування 18 пар дієслів, які змінюють значення із часткою <strong>se</strong>, та активної практики іспанською без підказок.
-      </p>
-
-      <div class="ornament-rule" aria-hidden="true">◆ 18 пар · 36 дієслів · 34 практичні завдання ◆</div>
-
-      <section class="metrics-grid" aria-label="Поточний прогрес">
-        <div class="arch-card">
-          <span class="arch-label">Вивчено карток</span>
-          <span class="arch-value" id="metric-mastered">0 / 36</span>
-          <span class="arch-caption" id="metric-mastered-caption">Почніть із першої картки</span>
-        </div>
-        <div class="arch-card is-featured">
-          <span class="arch-label">Правильних відповідей</span>
-          <span class="arch-value" id="metric-exercises">0 / 34</span>
-          <span class="arch-caption" id="metric-exercises-caption">3 інтерактивні вправи</span>
-        </div>
-        <div class="arch-card">
-          <span class="arch-label">Точність перевірок</span>
-          <span class="arch-value" id="metric-accuracy">—</span>
-          <span class="arch-caption" id="metric-accuracy-caption">Без підглядання відповідей</span>
-        </div>
-      </section>
+  <div class="page-grid">
+    <header class="hero">
+      <p class="hero-kicker">Іспанська мова · Тренажер рівня A1+</p>
+      <h1 class="title">Дієслова з <em>se</em> та без <em>se</em></h1>
+      <p class="hero-sub">Запам’ятовуйте точні значення 18 дієслівних пар на флеш-картках і перевіряйте себе у практичних вправах іспанською мовою без підказок.</p>
+      <div class="ornament-rule" aria-hidden="true">◆ 18 пар · 36 значень · A1+ ◆</div>
     </header>
 
+    <section class="metrics-row" aria-label="Загальний прогрес">
+      <article class="arch-card is-featured">
+        <p class="arch-label">Вивчено пар</p>
+        <p class="arch-value" id="metric-known-pairs">0 / 18</p>
+        <p class="arch-caption" id="metric-known-forms">0 / 36 окремих форм</p>
+      </article>
+      <article class="arch-card">
+        <p class="arch-label">Практичні вправи</p>
+        <p class="arch-value" id="metric-ex-total">0 / 36</p>
+        <p class="arch-caption" id="metric-ex-status">Перевірені відповіді</p>
+      </article>
+      <article class="arch-card">
+        <p class="arch-label">Активний режим</p>
+        <p class="arch-value" id="metric-active-mode">Картки</p>
+        <p class="arch-caption" id="metric-mode-note">Режим заучування</p>
+      </article>
+    </section>
+
+    <nav class="mode-switcher-wrap" aria-label="Розділи тренажера">
+      <div class="mode-switcher" role="tablist">
+        <button type="button" role="tab" id="tab-flashcards" class="mode-btn is-active" aria-selected="true" onclick="switchMode('flashcards')">
+          Флеш-картки · Заучування
+        </button>
+        <button type="button" role="tab" id="tab-exercises" class="mode-btn" aria-selected="false" onclick="switchMode('exercises')">
+          Практичні вправи · Перевірка
+        </button>
+      </div>
+    </nav>
+
     <!-- SECTION 1: FLASHCARDS -->
-    <section id="flashcards-section" class="study-section" aria-labelledby="flashcards-heading">
-      <div class="section-header">
-        <div>
-          <h2 id="flashcards-heading" class="section-title">1. Картки <em>для запам’ятовування</em></h2>
-          <p class="section-desc">
-            Натисніть на картку (або клавішу Пробіл), щоб перевірити точний переклад та приклади. Відмічайте вивчені дієслова, щоб відстежувати прогрес.
-          </p>
+    <main>
+      <section id="panel-flashcards" class="section-panel" aria-labelledby="flashcards-heading">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="flashcards-heading">Флеш-картки для заучування</h2>
+            <p class="section-desc">Натисніть на картку, щоб перевернути та побачити точний переклад українською й приклади.</p>
+          </div>
+          <span class="badge-emerald" id="deck-progress-pill">Позначено «Знаю»: 0</span>
         </div>
-      </div>
 
-      <div class="toolbar-panel" role="region" aria-label="Налаштування карток">
-        <div class="control-group">
-          <span class="control-label">Режим карток</span>
-          <div class="segmented" role="group" aria-label="Режим карток">
-            <button type="button" class="seg-btn" id="mode-single" aria-pressed="true" onclick="setFlashcardMode('single')">Окремо (36)</button>
-            <button type="button" class="seg-btn" id="mode-pair" aria-pressed="false" onclick="setFlashcardMode('pair')">Парами (18)</button>
+        <div class="flashcard-toolbar">
+          <div class="filter-group" role="group" aria-label="Формат карток">
+            <button type="button" class="chip-btn is-active" id="view-pairs" onclick="setCardViewMode('pairs')">Пари (18)</button>
+            <button type="button" class="chip-btn" id="view-single" onclick="setCardViewMode('single')">Окремо (36)</button>
+          </div>
+          <div class="filter-group" role="group" aria-label="Фільтр колоди">
+            <button type="button" class="chip-btn is-active" id="filter-all" onclick="setDeckFilter('all')">Усі</button>
+            <button type="button" class="chip-btn" id="filter-part1" onclick="setDeckFilter('part1')">Частина 1</button>
+            <button type="button" class="chip-btn" id="filter-part2" onclick="setDeckFilter('part2')">Частина 2</button>
+            <button type="button" class="chip-btn" id="filter-learning" onclick="setDeckFilter('learning')">Ще вчу</button>
+          </div>
+          <button type="button" class="btn btn-secondary" onclick="shuffleDeck()">Перемішати</button>
+        </div>
+
+        <div id="flashcard-mount"></div>
+
+        <div class="flashcard-actions" id="flashcard-actions">
+          <div class="nav-btns">
+            <button type="button" class="btn btn-secondary" id="btn-prev-card" onclick="prevCard()">← Попередня</button>
+            <button type="button" class="btn btn-primary" id="btn-flip-card" onclick="flipCard()">Перевернути</button>
+            <button type="button" class="btn btn-secondary" id="btn-next-card" onclick="nextCard()">Наступна →</button>
+          </div>
+          <div class="status-btns">
+            <button type="button" class="btn btn-amber" id="btn-mark-learning" onclick="markCardStatus(false)">Ще вчу</button>
+            <button type="button" class="btn btn-emerald" id="btn-mark-known" onclick="markCardStatus(true)">Знаю</button>
           </div>
         </div>
 
-        <div class="control-group" id="direction-group">
-          <span class="control-label">Напрямок перекладу</span>
-          <div class="segmented" role="group" aria-label="Напрямок перекладу">
-            <button type="button" class="seg-btn" id="dir-es-uk" aria-pressed="true" onclick="setFlashcardDir('es-uk')">ES → UKR</button>
-            <button type="button" class="seg-btn" id="dir-uk-es" aria-pressed="false" onclick="setFlashcardDir('uk-es')">UKR → ES</button>
+        <div class="deck-dots" id="deck-dots" aria-label="Навігація по картках"></div>
+      </section>
+
+      <!-- SECTION 2: PRACTICAL EXERCISES (SPANISH ONLY) -->
+      <section id="panel-exercises" class="section-panel" aria-labelledby="exercises-heading" hidden>
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="exercises-heading">Практичні вправи (рівень A1+)</h2>
+            <p class="section-desc">Усі завдання подано виключно іспанською мовою без підказок. Після натискання «Перевірити» відображається лише статус відповіді.</p>
+          </div>
+          <span class="badge-terracotta">Перевірка без списування</span>
+        </div>
+
+        <div class="exercise-score-strip" aria-label="Результати по вправах">
+          <div class="score-pill-card">
+            <span class="score-pill-name">Вправа 1 · Вибір</span>
+            <span class="score-pill-val" id="score-pill-1">— / 12</span>
+          </div>
+          <div class="score-pill-card">
+            <span class="score-pill-name">Вправа 2 · Контекст</span>
+            <span class="score-pill-val" id="score-pill-2">— / 12</span>
+          </div>
+          <div class="score-pill-card">
+            <span class="score-pill-name">Вправа 3 · Введення</span>
+            <span class="score-pill-val" id="score-pill-3">— / 12</span>
           </div>
         </div>
 
-        <div class="control-group">
-          <label class="control-label" for="flashcard-filter">Фільтр списку</label>
-          <select id="flashcard-filter" class="select-control" onchange="setFlashcardFilter(this.value)">
-            <option value="all">Усі дієслова (1–18)</option>
-            <option value="part1">Частина 1 (1–8)</option>
-            <option value="part2">Частина 2 (9–18)</option>
-            <option value="review">Лише на повторення</option>
-          </select>
-        </div>
-
-        <div class="control-group">
-          <span class="control-label">Порядок</span>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="shuffleDeck()">Перемішати</button>
-        </div>
-      </div>
-
-      <div class="flashcard-stage">
-        <div class="flashcard-shell">
-          <button type="button" class="flashcard" id="flashcard-btn" onclick="flipCard()" aria-live="polite">
-            <div class="card-top-meta">
-              <div class="kicker-row" id="card-badges"></div>
-              <span class="card-counter" id="card-counter">1 / 36</span>
+        <!-- Exercise 1 -->
+        <article class="exercise-card" aria-labelledby="ex1-title">
+          <div class="exercise-header">
+            <div>
+              <h3 class="exercise-title" id="ex1-title">Вправа 1. Оберіть правильну форму дієслова</h3>
+              <p class="exercise-subtitle">Прочитайте речення іспанською мовою та оберіть правильний варіант.</p>
             </div>
+            <span class="exercise-result-badge" id="ex1-badge">Не перевірено</span>
+          </div>
+          <div class="question-list" id="ex1-list"></div>
+          <div class="exercise-actions">
+            <button type="button" class="btn btn-primary" onclick="checkExercise(1)">Перевірити</button>
+            <button type="button" class="btn btn-secondary" onclick="clearExercise(1)">Очистити</button>
+          </div>
+        </article>
 
-            <div class="card-main" id="card-main-content"></div>
-
-            <div class="card-footer-hint">
-              <span id="card-flip-hint">Натисніть картку або Пробіл, щоб перевернути</span>
-              <span id="card-mastery-status"></span>
+        <!-- Exercise 2 -->
+        <article class="exercise-card" aria-labelledby="ex2-title">
+          <div class="exercise-header">
+            <div>
+              <h3 class="exercise-title" id="ex2-title">Вправа 2. Доберіть дієслово за контекстом</h3>
+              <p class="exercise-subtitle">Заповніть пропуск одним із запропонованих варіантів.</p>
             </div>
-          </button>
-        </div>
-
-        <div class="flashcard-actions">
-          <div class="action-cluster">
-            <button type="button" class="btn btn-secondary" id="prev-card-btn" onclick="prevCard()">← Попередня</button>
-            <button type="button" class="btn btn-secondary" id="next-card-btn" onclick="nextCard()">Наступна →</button>
+            <span class="exercise-result-badge" id="ex2-badge">Не перевірено</span>
           </div>
-          <div class="action-cluster">
-            <button type="button" class="btn btn-secondary" id="mark-review-btn" onclick="markCurrentCard(false)">Повторити ще</button>
-            <button type="button" class="btn btn-primary" id="mark-known-btn" onclick="markCurrentCard(true)">Знаю це дієслово</button>
+          <div class="question-list" id="ex2-list"></div>
+          <div class="exercise-actions">
+            <button type="button" class="btn btn-primary" onclick="checkExercise(2)">Перевірити</button>
+            <button type="button" class="btn btn-secondary" onclick="clearExercise(2)">Очистити</button>
           </div>
-        </div>
+        </article>
 
-        <div class="pair-index-wrap">
-          <p class="pair-index-title">Швидкий перехід до пари дієслів (зелена крапка — обидва дієслова вивчено):</p>
-          <div class="pair-chips" id="pair-chips"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 2: PRACTICE EXERCISES (STRICTLY SPANISH INSIDE ITEMS) -->
-    <section id="practice-section" class="study-section" aria-labelledby="practice-heading">
-      <div class="section-header">
-        <div>
-          <h2 id="practice-heading" class="section-title">2. Інтерактивні <em>вправи</em></h2>
-          <p class="section-desc">
-            Усі завдання подано виключно іспанською мовою на рівні A1+. Підказок та кнопки показу відповідей немає — перевіряйте себе та виправляйте помилки самостійно.
-          </p>
-        </div>
-      </div>
-
-      <!-- Exercise 1 -->
-      <article class="exercise-band" aria-labelledby="ex1-heading">
-        <div class="exercise-head">
-          <div>
-            <h3 id="ex1-heading" class="exercise-title">Вправа 1. Elige la forma correcta (sin se / con se)</h3>
-            <p class="exercise-subtitle">Оберіть правильне дієслово у кожному реченні відповідно до змісту.</p>
+        <!-- Exercise 3 -->
+        <article class="exercise-card" aria-labelledby="ex3-title">
+          <div class="exercise-header">
+            <div>
+              <h3 class="exercise-title" id="ex3-title">Вправа 3. Впишіть правильну форму дієслова</h3>
+              <p class="exercise-subtitle">Доповніть речення правильною формою дієслова.</p>
+            </div>
+            <span class="exercise-result-badge" id="ex3-badge">Не перевірено</span>
           </div>
-          <span class="score-pill" id="ex1-score">Не перевірено</span>
-        </div>
-
-        <div class="ex-list" id="ex1-container"></div>
-
-        <div class="exercise-actions">
-          <div class="action-cluster">
-            <button type="button" class="btn btn-primary" onclick="checkEx1()">Перевірити</button>
-            <button type="button" class="btn btn-secondary" onclick="clearEx1()">Очистити</button>
+          <div class="question-list" id="ex3-list"></div>
+          <div class="exercise-actions">
+            <button type="button" class="btn btn-primary" onclick="checkExercise(3)">Перевірити</button>
+            <button type="button" class="btn btn-secondary" onclick="clearExercise(3)">Очистити</button>
           </div>
-          <span class="feedback-inline" id="ex1-feedback" aria-live="polite"></span>
-        </div>
-      </article>
+        </article>
+      </section>
+    </main>
 
-      <!-- Exercise 2 -->
-      <article class="exercise-band" aria-labelledby="ex2-heading">
-        <div class="exercise-head">
-          <div>
-            <h3 id="ex2-heading" class="exercise-title">Вправа 2. Completa las frases en presente</h3>
-            <p class="exercise-subtitle">Впишіть правильну форму дієслова у теперішньому часі (Presente).</p>
-          </div>
-          <span class="score-pill" id="ex2-score">Не перевірено</span>
-        </div>
-
-        <div class="ex2-grid" id="ex2-container"></div>
-
-        <div class="exercise-actions">
-          <div class="action-cluster">
-            <button type="button" class="btn btn-primary" onclick="checkEx2()">Перевірити</button>
-            <button type="button" class="btn btn-secondary" onclick="clearEx2()">Очистити</button>
-          </div>
-          <span class="feedback-inline" id="ex2-feedback" aria-live="polite"></span>
-        </div>
-      </article>
-
-      <!-- Exercise 3 -->
-      <article class="exercise-band" aria-labelledby="ex3-heading">
-        <div class="exercise-head">
-          <div>
-            <h3 id="ex3-heading" class="exercise-title">Вправа 3. Dos historias cotidianas (A1+)</h3>
-            <p class="exercise-subtitle">Доповніть два міні-тексти іспанською, обравши правильну форму дієслова в кожному пропуску.</p>
-          </div>
-          <span class="score-pill" id="ex3-score">Не перевірено</span>
-        </div>
-
-        <div class="story-grid" id="ex3-container"></div>
-
-        <div class="exercise-actions">
-          <div class="action-cluster">
-            <button type="button" class="btn btn-primary" onclick="checkEx3()">Перевірити</button>
-            <button type="button" class="btn btn-secondary" onclick="clearEx3()">Очистити</button>
-          </div>
-          <span class="feedback-inline" id="ex3-feedback" aria-live="polite"></span>
-        </div>
-      </article>
-    </section>
-
-    <footer class="page-footer">
-      <span>Джерело матеріалу: «Дієслова з se та без se» (рівень A1+, 18 пар дієслів).</span>
-      <span>Прогрес зберігається автоматично.</span>
+    <footer class="site-footer">
+      <span>Джерело: навчальні матеріали «Дієслова з se та без se» (частини 1–2)</span>
+      <span>Тренажер A1+ · Verbos con se y sin se</span>
     </footer>
-  </main>
+  </div>
 
   <api-shim></api-shim>
   <script>
     const VERB_PAIRS = [
       {
-        id: 1,
+        id: `p1_1`,
         part: 1,
-        base: {
-          id: `1-no`,
+        noSe: {
           verb: `despedir`,
-          hasSe: false,
-          synonym: `= echar de un trabajo`,
-          ukrainian: `звільнити з роботи`,
+          uk: `звільнити з роботи`,
           examples: [`La empresa despide a diez personas.`]
         },
-        se: {
-          id: `1-se`,
+        withSe: {
           verb: `despedirse`,
-          hasSe: true,
-          synonym: `= decir adiós, irse de un trabajo voluntariamente`,
-          ukrainian: `прощатися; звільнитися з роботи за власним бажанням`,
+          uk: `прощатися; звільнитися з роботи за власним бажанням`,
           examples: [`Me despido de mis amigos.`]
         }
       },
       {
-        id: 2,
+        id: `p1_2`,
         part: 1,
-        base: {
-          id: `2-no`,
+        noSe: {
           verb: `dormir`,
-          hasSe: false,
-          synonym: `= descansar`,
-          ukrainian: `спати`,
+          uk: `спати`,
           examples: [`Duermo ocho horas.`]
         },
-        se: {
-          id: `2-se`,
+        withSe: {
           verb: `dormirse`,
-          hasSe: true,
-          synonym: `= quedarse dormido, aburrirse`,
-          ukrainian: `заснути, проспати; нудьгувати`,
+          uk: `заснути`,
           examples: [`Me duermo en el sofá.`]
         }
       },
       {
-        id: 3,
+        id: `p1_3`,
         part: 1,
-        base: {
-          id: `3-no`,
+        noSe: {
           verb: `dejar`,
-          hasSe: false,
-          synonym: `= prestar`,
-          ukrainian: `позичити (комусь)`,
+          uk: `позичити (комусь)`,
           examples: [`Te dejo mi libro.`]
         },
-        se: {
-          id: `3-se`,
+        withSe: {
           verb: `dejarse`,
-          hasSe: true,
-          synonym: `= olvidarse`,
-          ukrainian: `забути (залишити річ десь)`,
+          uk: `забути (залишити річ десь)`,
           examples: [`Siempre me dejo las llaves en casa.`]
         }
       },
       {
-        id: 4,
+        id: `p1_4`,
         part: 1,
-        base: {
-          id: `4-no`,
+        noSe: {
           verb: `encontrar`,
-          hasSe: false,
-          synonym: `= hallar, descubrir`,
-          ukrainian: `знайти, виявити`,
+          uk: `знайти, виявити`,
           examples: [`Encuentro mis gafas.`]
         },
-        se: {
-          id: `4-se`,
+        withSe: {
           verb: `encontrarse`,
-          hasSe: true,
-          synonym: `= reunirse, sentirse`,
-          ukrainian: `зустрітися; почуватися`,
+          uk: `зустрітися; почуватися`,
           examples: [`Me encuentro con Ana en el café.`, `Me encuentro mal.`]
         }
       },
       {
-        id: 5,
+        id: `p1_5`,
         part: 1,
-        base: {
-          id: `5-no`,
+        noSe: {
           verb: `ir`,
-          hasSe: false,
-          synonym: `= dirigirse, asistir`,
-          ukrainian: `йти, їхати`,
+          uk: `йти, їхати`,
           examples: [`Voy a la escuela.`]
         },
-        se: {
-          id: `5-se`,
+        withSe: {
           verb: `irse`,
-          hasSe: true,
-          synonym: `= marcharse`,
-          ukrainian: `піти геть, піти (звідкись)`,
+          uk: `піти геть, піти (звідкись)`,
           examples: [`Me voy a casa.`]
         }
       },
       {
-        id: 6,
+        id: `p1_6`,
         part: 1,
-        base: {
-          id: `6-no`,
+        noSe: {
           verb: `llamar`,
-          hasSe: false,
-          synonym: `= telefonear`,
-          ukrainian: `дзвонити, телефонувати`,
+          uk: `дзвонити, телефонувати`,
           examples: [`Llamo a mi madre.`]
         },
-        se: {
-          id: `6-se`,
+        withSe: {
           verb: `llamarse`,
-          hasSe: true,
-          synonym: `= tener un nombre`,
-          ukrainian: `називатися, мати ім’я`,
+          uk: `називатися, мати ім'я`,
           examples: [`Me llamo Marta.`]
         }
       },
       {
-        id: 7,
+        id: `p1_7`,
         part: 1,
-        base: {
-          id: `7-no`,
+        noSe: {
           verb: `parecer`,
-          hasSe: false,
-          synonym: `= tener apariencia`,
-          ukrainian: `здаватися, мати вигляд`,
+          uk: `здаватися, мати вигляд`,
           examples: [`Pareces cansado.`]
         },
-        se: {
-          id: `7-se`,
+        withSe: {
           verb: `parecerse`,
-          hasSe: true,
-          synonym: `= ser similar`,
-          ukrainian: `бути схожим (на когось)`,
+          uk: `бути схожим (на когось)`,
           examples: [`Me parezco a mi padre.`]
         }
       },
       {
-        id: 8,
+        id: `p1_8`,
         part: 1,
-        base: {
-          id: `8-no`,
+        noSe: {
           verb: `quedar`,
-          hasSe: false,
-          synonym: `= citarse con alguien, estar situado, haber todavía algo`,
-          ukrainian: `домовитися про зустріч; бути розташованим; залишатися (ще є)`,
+          uk: `домовитися про зустріч; бути розташованим; залишатися (ще є)`,
           examples: [`Quedamos a las cinco.`, `El banco queda cerca.`, `Quedan dos horas.`]
         },
-        se: {
-          id: `8-se`,
+        withSe: {
           verb: `quedarse`,
-          hasSe: true,
-          synonym: `= permanecer en un lugar`,
-          ukrainian: `залишатися (десь), не йти`,
+          uk: `залишатися (десь), не йти`,
           examples: [`Me quedo en casa.`]
         }
       },
       {
-        id: 9,
+        id: `p2_1`,
         part: 2,
-        base: {
-          id: `9-no`,
+        noSe: {
           verb: `acabar`,
-          hasSe: false,
-          synonym: `= terminar`,
-          ukrainian: `закінчити`,
+          uk: `закінчити`,
           examples: [`Acabo mis deberes.`]
         },
-        se: {
-          id: `9-se`,
+        withSe: {
           verb: `acabarse`,
-          hasSe: true,
-          synonym: `= terminarse, no quedar nada`,
-          ukrainian: `закінчитися, вийти (про запас)`,
+          uk: `закінчитися, вийти (про запас)`,
           examples: [`Se acaba el pan.`]
         }
       },
       {
-        id: 10,
+        id: `p2_2`,
         part: 2,
-        base: {
-          id: `10-no`,
+        noSe: {
           verb: `acordar`,
-          hasSe: false,
-          synonym: `= ponerse de acuerdo`,
-          ukrainian: `домовитися (про щось)`,
+          uk: `домовитися (про щось)`,
           examples: [`Acordamos la hora.`]
         },
-        se: {
-          id: `10-se`,
+        withSe: {
           verb: `acordarse (de)`,
-          hasSe: true,
-          synonym: `= recordar`,
-          ukrainian: `пам’ятати, згадати`,
+          uk: `пам'ятати, згадати`,
           examples: [`Me acuerdo de ti.`]
         }
       },
       {
-        id: 11,
+        id: `p2_3`,
         part: 2,
-        base: {
-          id: `11-no`,
+        noSe: {
           verb: `hacer`,
-          hasSe: false,
-          synonym: `= crear, realizar`,
-          ukrainian: `робити`,
+          uk: `робити`,
           examples: [`Hago los deberes.`]
         },
-        se: {
-          id: `11-se`,
+        withSe: {
           verb: `hacerse`,
-          hasSe: true,
-          synonym: `= convertirse en algo`,
-          ukrainian: `ставати (кимось, якимсь); про час: ставати пізно`,
+          uk: `ставати (кимось, якимсь); про час: ставати пізно`,
           examples: [`Se hace tarde.`]
         }
       },
       {
-        id: 12,
+        id: `p2_4`,
         part: 2,
-        base: {
-          id: `12-no`,
+        noSe: {
           verb: `llevar`,
-          hasSe: false,
-          synonym: `= transportar, tener puesto`,
-          ukrainian: `нести, відвозити; носити (одяг)`,
+          uk: `нести, відвозити; носити (одяг)`,
           examples: [`Llevo a mi hijo a la escuela.`, `Llevo gafas.`]
         },
-        se: {
-          id: `12-se`,
+        withSe: {
           verb: `llevarse`,
-          hasSe: true,
-          synonym: `= tomar algo y llevarlo consigo; relacionarse con alguien`,
-          ukrainian: `забрати з собою; ладнати (з кимось)`,
+          uk: `забрати з собою; ладнати (з кимось)`,
           examples: [`Me llevo bien con mi hermano.`]
         }
       },
       {
-        id: 13,
+        id: `p2_5`,
         part: 2,
-        base: {
-          id: `13-no`,
+        noSe: {
           verb: `ocupar`,
-          hasSe: false,
-          synonym: `= llenar un espacio o un tiempo`,
-          ukrainian: `займати (місце, час)`,
+          uk: `займати (місце, час)`,
           examples: [`El sofá ocupa mucho espacio.`]
         },
-        se: {
-          id: `13-se`,
+        withSe: {
           verb: `ocuparse (de)`,
-          hasSe: true,
-          synonym: `= cuidar de algo o de alguien`,
-          ukrainian: `піклуватися, займатися (чимось, кимось)`,
+          uk: `піклуватися, займатися (чимось, кимось)`,
           examples: [`Me ocupo de mi hermano.`]
         }
       },
       {
-        id: 14,
+        id: `p2_6`,
         part: 2,
-        base: {
-          id: `14-no`,
+        noSe: {
           verb: `perder`,
-          hasSe: false,
-          synonym: `= no tener algo ya, no ganar`,
-          ukrainian: `губити; програвати; пропустити (транспорт)`,
+          uk: `губити; програвати; пропустити (транспорт)`,
           examples: [`Pierdo las llaves.`, `Pierdo el autobús.`]
         },
-        se: {
-          id: `14-se`,
+        withSe: {
           verb: `perderse`,
-          hasSe: true,
-          synonym: `= no encontrar el camino`,
-          ukrainian: `заблукати`,
+          uk: `заблукати`,
           examples: [`Me pierdo en la ciudad.`]
         }
       },
       {
-        id: 15,
+        id: `p2_7`,
         part: 2,
-        base: {
-          id: `15-no`,
+        noSe: {
           verb: `poner`,
-          hasSe: false,
-          synonym: `= colocar`,
-          ukrainian: `класти, ставити`,
+          uk: `класти, ставити`,
           examples: [`Pongo el libro en la mesa.`]
         },
-        se: {
-          id: `15-se`,
+        withSe: {
           verb: `ponerse`,
-          hasSe: true,
-          synonym: `= vestirse con algo, cambiar de estado`,
-          ukrainian: `одягати на себе; ставати (якимсь)`,
+          uk: `одягати на себе; ставати (якимсь)`,
           examples: [`Me pongo el abrigo.`, `Me pongo nervioso.`]
         }
       },
       {
-        id: 16,
+        id: `p2_8`,
         part: 2,
-        base: {
-          id: `16-no`,
+        noSe: {
           verb: `probar`,
-          hasSe: false,
-          synonym: `= comer o beber un poco`,
-          ukrainian: `куштувати; пробувати`,
+          uk: `куштувати; пробувати`,
           examples: [`Pruebo la paella.`]
         },
-        se: {
-          id: `16-se`,
+        withSe: {
           verb: `probarse`,
-          hasSe: true,
-          synonym: `= ponerse una prenda para ver cómo queda`,
-          ukrainian: `приміряти`,
+          uk: `приміряти`,
           examples: [`Me pruebo una camisa.`]
         }
       },
       {
-        id: 17,
+        id: `p2_9`,
         part: 2,
-        base: {
-          id: `17-no`,
+        noSe: {
           verb: `quitar`,
-          hasSe: false,
-          synonym: `= sacar, llevar algo de un sitio`,
-          ukrainian: `забирати, прибирати`,
+          uk: `забирати, прибирати`,
           examples: [`Quito la mesa.`]
         },
-        se: {
-          id: `17-se`,
+        withSe: {
           verb: `quitarse`,
-          hasSe: true,
-          synonym: `= sacarse la ropa`,
-          ukrainian: `знімати (з себе одяг)`,
+          uk: `знімати (з себе одяг)`,
           examples: [`Me quito los zapatos.`]
         }
       },
       {
-        id: 18,
+        id: `p2_10`,
         part: 2,
-        base: {
-          id: `18-no`,
+        noSe: {
           verb: `sentir`,
-          hasSe: false,
-          synonym: `= notar una sensación, lamentar`,
-          ukrainian: `відчувати; шкодувати`,
+          uk: `відчувати; шкодувати`,
           examples: [`Siento frío.`, `Lo siento.`]
         },
-        se: {
-          id: `18-se`,
+        withSe: {
           verb: `sentirse`,
-          hasSe: true,
-          synonym: `= estar de cierta manera`,
-          ukrainian: `почуватися`,
+          uk: `почуватися`,
           examples: [`Me siento bien.`]
         }
       }
     ];
 
-    // Exercise 1: Strictly Spanish only
     const EX1_DATA = [
-      { before: `La empresa`, after: `a tres trabajadores este mes.`, options: [`despide`, `se despide`], answer: `despide` },
-      { before: `Antes de salir de la oficina, Ana`, after: `de sus compañeros.`, options: [`despide`, `se despide`], answer: `se despide` },
-      { before: `Normalmente yo`, after: `ocho horas cada noche.`, options: [`duermo`, `me duermo`], answer: `duermo` },
-      { before: `Siempre`, after: `las llaves en la mesa de la entrada y luego no puedo entrar.`, options: [`dejo`, `me dejo`], answer: `me dejo` },
-      { before: `¿No tienes bolígrafo? No te preocupes, te`, after: `el mío.`, options: [`dejo`, `me dejo`], answer: `dejo` },
-      { before: `Por la tarde,`, after: `con mi amigo Carlos en la cafetería.`, options: [`encuentro`, `me encuentro`], answer: `me encuentro` },
-      { before: `¡Mira! Aquí está mi cartera, por fin la`, after: `.`, options: [`encuentro`, `me encuentro`], answer: `encuentro` },
-      { before: `Hoy hace mucho frío; por eso`, after: `en casa todo el día.`, options: [`quedo`, `me quedo`], answer: `me quedo` },
-      { before: `El supermercado`, after: `muy cerca de mi apartamento.`, options: [`queda`, `se queda`], answer: `queda` },
-      { before: `Mi hermana pequeña`, after: `mucho a nuestra madre.`, options: [`parece`, `se parece`], answer: `se parece` },
-      { before: `¿Estás bien? Hoy`, after: `muy cansado.`, options: [`pareces`, `te pareces`], answer: `pareces` },
-      { before: `Voy a la tienda porque`, after: `la leche y no tenemos nada para desayunar.`, options: [`acaba`, `se acaba`], answer: `se acaba` }
-    ];
-
-    // Exercise 2: Strictly Spanish only (Presente conjugation)
-    const EX2_DATA = [
-      { before: `Todos los días yo`, after: `al trabajo en autobús.`, prompt: `(ir / irse)`, answers: [`voy`] },
-      { before: `Ya son las diez de la noche, nosotros`, after: `a casa.`, prompt: `(ir / irse)`, answers: [`nos vamos`] },
-      { before: `Mi hermano`, after: `Pablo y tiene veinte años.`, prompt: `(llamar / llamarse)`, answers: [`se llama`] },
-      { before: `Cada domingo yo`, after: `a mi abuela por teléfono.`, prompt: `(llamar / llamarse)`, answers: [`llamo`] },
-      { before: `Mis padres siempre`, after: `de tu nombre.`, prompt: `(acordar / acordarse)`, answers: [`se acuerdan`] },
-      { before: `El sofá nuevo`, after: `demasiado espacio en el salón.`, prompt: `(ocupar / ocuparse)`, answers: [`ocupa`] },
-      { before: `Los fines de semana, Marta`, after: `de su perro.`, prompt: `(ocupar / ocuparse)`, answers: [`se ocupa`] },
-      { before: `Si no usamos el mapa, nosotros`, after: `en el centro.`, prompt: `(perder / perderse)`, answers: [`nos perdemos`] },
-      { before: `Cuando llego tarde a la parada, siempre`, after: `el tren.`, prompt: `(perder / perderse)`, answers: [`pierdo`] },
-      { before: `Antes de cocinar, yo`, after: `los platos en la mesa.`, prompt: `(poner / ponerse)`, answers: [`pongo`] },
-      { before: `Cuando tengo un examen difícil, yo`, after: `muy nervioso.`, prompt: `(poner / ponerse)`, answers: [`me pongo`] },
-      { before: `Ya`, after: `muy tarde; es hora de dormir.`, prompt: `(hacer / hacerse)`, answers: [`se hace`] }
-    ];
-
-    // Exercise 3: Strictly Spanish only (2 Cloze stories, 10 items)
-    const EX3_STORIES = [
       {
-        title: `Historia 1: En la tienda y en el restaurante`,
-        segments: [
-          `Hoy voy de compras con mi amiga Lucía. Primero entro en una tienda de ropa y `,
-          { id: 0, options: [`pruebo`, `me pruebo`], answer: `me pruebo` },
-          ` una camisa azul. Me gusta mucho, pero hace calor en la tienda y `,
-          { id: 1, options: [`quito`, `me quito`], answer: `me quito` },
-          ` la chaqueta. Después vamos a un restaurante español. Yo nunca como marisco, así que hoy `,
-          { id: 2, options: [`pruebo`, `me pruebo`], answer: `pruebo` },
-          ` la paella por primera vez. ¡Está deliciosa! Al final, `,
-          { id: 3, options: [`acabo`, `me acabo`], answer: `acabo` },
-          ` toda la comida y pago la cuenta. Con Lucía siempre `,
-          { id: 4, options: [`llevo`, `me llevo`], answer: `me llevo` },
-          ` muy bien.`
-        ]
+        id: `e1_1`,
+        before: `Todos los días `,
+        after: ` ocho horas por la noche.`,
+        options: [`duermo`, `me duermo`],
+        answer: `duermo`
       },
       {
-        title: `Historia 2: En casa por la tarde`,
-        segments: [
-          `Llego a casa a las seis. Primero `,
-          { id: 5, options: [`quito`, `me quito`], answer: `quito` },
-          ` los libros de la mesa del comedor para tener espacio. Luego `,
-          { id: 6, options: [`hago`, `me hago`], answer: `hago` },
-          ` los deberes de español. Mi hermano pequeño entra en la habitación y dice: «Tengo mucho frío». Yo también `,
-          { id: 7, options: [`siento`, `me siento`], answer: `siento` },
-          ` frío, así que cierro la ventana. Más tarde, mi madre pregunta cómo estoy y respondo: «Gracias, hoy `,
-          { id: 8, options: [`siento`, `me siento`], answer: `me siento` },
-          ` muy bien». Por la noche veo una película aburrida y `,
-          { id: 9, options: [`duermo`, `me duermo`], answer: `me duermo` },
-          ` en el sofá.`
-        ]
+        id: `e1_2`,
+        before: `El niño está muy cansado y `,
+        after: ` rápido en el sofá.`,
+        options: [`duerme`, `se duerme`],
+        answer: `se duerme`
+      },
+      {
+        id: `e1_3`,
+        before: `No tengo bolígrafo. ¿Me `,
+        after: ` tu bolígrafo, por favor?`,
+        options: [`dejas`, `te dejas`],
+        answer: `dejas`
+      },
+      {
+        id: `e1_4`,
+        before: `¡Ay! Otra vez `,
+        after: ` el paraguas en el metro.`,
+        options: [`dejo`, `me dejo`],
+        answer: `me dejo`
+      },
+      {
+        id: `e1_5`,
+        before: `Hoy `,
+        after: ` al supermercado con mi hermana.`,
+        options: [`voy`, `me voy`],
+        answer: `voy`
+      },
+      {
+        id: `e1_6`,
+        before: `La fiesta es aburrida; nosotros `,
+        after: ` ya.`,
+        options: [`vamos`, `nos vamos`],
+        answer: `nos vamos`
+      },
+      {
+        id: `e1_7`,
+        before: `Por la tarde `,
+        after: ` a mis abuelos por teléfono.`,
+        options: [`llamo`, `me llamo`],
+        answer: `llamo`
+      },
+      {
+        id: `e1_8`,
+        before: `Hola, yo `,
+        after: ` Carlos y vivo en Valencia.`,
+        options: [`llamo`, `me llamo`],
+        answer: `me llamo`
+      },
+      {
+        id: `e1_9`,
+        before: `El museo `,
+        after: ` muy cerca de la estación.`,
+        options: [`queda`, `se queda`],
+        answer: `queda`
+      },
+      {
+        id: `e1_10`,
+        before: `Hoy llueve mucho y yo `,
+        after: ` en casa leyendo.`,
+        options: [`quedo`, `me quedo`],
+        answer: `me quedo`
+      },
+      {
+        id: `e1_11`,
+        before: `El jefe `,
+        after: ` a dos trabajadores este mes.`,
+        options: [`despide`, `se despide`],
+        answer: `despide`
+      },
+      {
+        id: `e1_12`,
+        before: `Antes de salir, Elena `,
+        after: ` de sus compañeros.`,
+        options: [`despide`, `se despide`],
+        answer: `se despide`
       }
     ];
 
-    const EX3_ANSWERS = [`me pruebo`, `me quito`, `pruebo`, `acabo`, `me llevo`, `quito`, `hago`, `siento`, `me siento`, `me duermo`];
+    const EX2_DATA = [
+      {
+        id: `e2_1`,
+        sentence: `Cuando hace mucho frío, yo ______ el abrigo antes de salir.`,
+        options: [`pongo`, `me pongo`, `quito`, `me quito`],
+        answer: `me pongo`
+      },
+      {
+        id: `e2_2`,
+        sentence: `Al llegar a casa, Lucía ______ los zapatos en la entrada.`,
+        options: [`quita`, `se quita`, `pone`, `se pone`],
+        answer: `se quita`
+      },
+      {
+        id: `e2_3`,
+        sentence: `En la tienda de ropa, Marta ______ un vestido rojo.`,
+        options: [`prueba`, `se prueba`, `ocupa`, `se ocupa`],
+        answer: `se prueba`
+      },
+      {
+        id: `e2_4`,
+        sentence: `Esta sopa está muy rica; ¿la ______ un poco?`,
+        options: [`pruebas`, `te pruebas`, `haces`, `te haces`],
+        answer: `pruebas`
+      },
+      {
+        id: `e2_5`,
+        sentence: `No tengo mapa y siempre ______ en las calles del centro.`,
+        options: [`pierdo`, `me pierdo`, `encuentro`, `me encuentro`],
+        answer: `me pierdo`
+      },
+      {
+        id: `e2_6`,
+        sentence: `¡Qué problema! Siempre ______ el autobús de las ocho.`,
+        options: [`pierdo`, `me pierdo`, `quedo`, `me quedo`],
+        answer: `pierdo`
+      },
+      {
+        id: `e2_7`,
+        sentence: `No hay leche en la nevera; hoy ______ muy rápido.`,
+        options: [`acaba`, `se acaba`, `hace`, `se hace`],
+        answer: `se acaba`
+      },
+      {
+        id: `e2_8`,
+        sentence: `Después de cenar, nosotros ______ los deberes de español.`,
+        options: [`acabamos`, `nos acabamos`, `acordamos`, `nos acordamos`],
+        answer: `acabamos`
+      },
+      {
+        id: `e2_9`,
+        sentence: `Pedro tiene el pelo oscuro y ______ mucho a su madre.`,
+        options: [`parece`, `se parece`, `lleva`, `se lleva`],
+        answer: `se parece`
+      },
+      {
+        id: `e2_10`,
+        sentence: `No duermes nada; hoy ______ muy cansado.`,
+        options: [`pareces`, `te pareces`, `duermes`, `te duermes`],
+        answer: `pareces`
+      },
+      {
+        id: `e2_11`,
+        sentence: `Mis padres trabajan mucho y yo ______ de mi hermano pequeño.`,
+        options: [`ocupo`, `me ocupo`, `acuerdo`, `me acuerdo`],
+        answer: `me ocupo`
+      },
+      {
+        id: `e2_12`,
+        sentence: `Esta mesa es enorme y ______ casi toda la habitación.`,
+        options: [`ocupa`, `se ocupa`, `pone`, `se pone`],
+        answer: `ocupa`
+      }
+    ];
 
-    const appState = {
-      masteredIds: [],
-      flashcardMode: `single`,
-      flashcardDir: `es-uk`,
-      flashcardFilter: `all`,
-      deckOrder: [],
-      cardIndex: 0,
+    const EX3_DATA = [
+      {
+        id: `e3_1`,
+        sentence: `No ______ mis gafas por ninguna parte.`,
+        pair: `(encontrar / encontrarse)`,
+        answer: `encuentro`
+      },
+      {
+        id: `e3_2`,
+        sentence: `Hoy ______ con Pablo en la cafetería a las seis.`,
+        pair: `(encontrar / encontrarse)`,
+        answer: `me encuentro`
+      },
+      {
+        id: `e3_3`,
+        sentence: `Nosotros ______ la hora de la reunión por teléfono.`,
+        pair: `(acordar / acordarse)`,
+        answer: `acordamos`
+      },
+      {
+        id: `e3_4`,
+        sentence: `¿Tú ______ del nombre de nuestro profesor?`,
+        pair: `(acordar / acordarse)`,
+        answer: `te acuerdas`
+      },
+      {
+        id: `e3_5`,
+        sentence: `Todos los días mi padre ______ a mi hermano al colegio.`,
+        pair: `(llevar / llevarse)`,
+        answer: `lleva`
+      },
+      {
+        id: `e3_6`,
+        sentence: `Ana y yo ______ muy bien; somos grandes amigas.`,
+        pair: `(llevar / llevarse)`,
+        answer: `nos llevamos`
+      },
+      {
+        id: `e3_7`,
+        sentence: `Por la tarde yo ______ los deberes en mi habitación.`,
+        pair: `(hacer / hacerse)`,
+        answer: `hago`
+      },
+      {
+        id: `e3_8`,
+        sentence: `¡Mira el reloj! Ya ______ muy tarde.`,
+        pair: `(hacer / hacerse)`,
+        answer: `se hace`
+      },
+      {
+        id: `e3_9`,
+        sentence: `Cuando voy al cine, siempre ______ frío en la sala.`,
+        pair: `(sentir / sentirse)`,
+        answer: `siento`
+      },
+      {
+        id: `e3_10`,
+        sentence: `Después de descansar, yo ______ mucho mejor.`,
+        pair: `(sentir / sentirse)`,
+        answer: `me siento`
+      },
+      {
+        id: `e3_11`,
+        sentence: `Yo ______ los libros encima de la mesa.`,
+        pair: `(poner / ponerse)`,
+        answer: `pongo`
+      },
+      {
+        id: `e3_12`,
+        sentence: `Antes del examen, Laura siempre ______ muy nerviosa.`,
+        pair: `(poner / ponerse)`,
+        answer: `se pone`
+      }
+    ];
+
+    // App State
+    let appState = {
+      mode: `flashcards`,
+      cardViewMode: `pairs`,
+      deckFilter: `all`,
+      currentIndex: 0,
       isFlipped: false,
-      ex1Answers: new Array(EX1_DATA.length).fill(``),
+      deckOrderPairs: VERB_PAIRS.map(p => p.id),
+      deckOrderSingle: VERB_PAIRS.flatMap(p => [`${p.id}_no`, `${p.id}_se`]),
+      knownPairs: {},
+      knownSingles: {},
+      ex1Answers: {},
+      ex2Answers: {},
+      ex3Answers: {},
       ex1Checked: false,
-      ex2Answers: new Array(EX2_DATA.length).fill(``),
       ex2Checked: false,
-      ex3Answers: new Array(EX3_ANSWERS.length).fill(``),
       ex3Checked: false
     };
-
-    function getAllSingleCards() {
-      const list = [];
-      for (let i = 0; i < VERB_PAIRS.length; i++) {
-        const pair = VERB_PAIRS[i];
-        list.push({
-          key: pair.base.id,
-          pairId: pair.id,
-          part: pair.part,
-          verb: pair.base.verb,
-          hasSe: false,
-          synonym: pair.base.synonym,
-          ukrainian: pair.base.ukrainian,
-          examples: pair.base.examples,
-          otherVerb: pair.se.verb,
-          otherUkrainian: pair.se.ukrainian
-        });
-        list.push({
-          key: pair.se.id,
-          pairId: pair.id,
-          part: pair.part,
-          verb: pair.se.verb,
-          hasSe: true,
-          synonym: pair.se.synonym,
-          ukrainian: pair.se.ukrainian,
-          examples: pair.se.examples,
-          otherVerb: pair.base.verb,
-          otherUkrainian: pair.base.ukrainian
-        });
-      }
-      return list;
-    }
-
-    function getFilteredItems() {
-      if (appState.flashcardMode === `pair`) {
-        let pairs = VERB_PAIRS.slice();
-        if (appState.flashcardFilter === `part1`) {
-          pairs = pairs.filter(function (p) { return p.part === 1; });
-        } else if (appState.flashcardFilter === `part2`) {
-          pairs = pairs.filter(function (p) { return p.part === 2; });
-        } else if (appState.flashcardFilter === `review`) {
-          pairs = pairs.filter(function (p) {
-            return appState.masteredIds.indexOf(p.base.id) === -1 || appState.masteredIds.indexOf(p.se.id) === -1;
-          });
-        }
-        return pairs;
-      }
-
-      let singles = getAllSingleCards();
-      if (appState.flashcardFilter === `part1`) {
-        singles = singles.filter(function (c) { return c.part === 1; });
-      } else if (appState.flashcardFilter === `part2`) {
-        singles = singles.filter(function (c) { return c.part === 2; });
-      } else if (appState.flashcardFilter === `review`) {
-        singles = singles.filter(function (c) {
-          return appState.masteredIds.indexOf(c.key) === -1;
-        });
-      }
-      return singles;
-    }
-
-    function rebuildDeck(preserveCurrentKey) {
-      const items = getFilteredItems();
-      const keys = items.map(function (item) {
-        return appState.flashcardMode === `pair` ? String(item.id) : item.key;
-      });
-      appState.deckOrder = keys;
-      if (preserveCurrentKey && keys.indexOf(preserveCurrentKey) !== -1) {
-        appState.cardIndex = keys.indexOf(preserveCurrentKey);
-      } else {
-        appState.cardIndex = 0;
-      }
-      appState.isFlipped = false;
-    }
-
-    function getCurrentItem() {
-      const items = getFilteredItems();
-      if (items.length === 0) return null;
-      if (appState.deckOrder.length !== items.length) {
-        rebuildDeck();
-      }
-      const key = appState.deckOrder[appState.cardIndex] || appState.deckOrder[0];
-      for (let i = 0; i < items.length; i++) {
-        const k = appState.flashcardMode === `pair` ? String(items[i].id) : items[i].key;
-        if (k === key) return items[i];
-      }
-      return items[0];
-    }
-
-    function persistState() {
-      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
-        window.notebookAppApi.setAppState({
-          masteredIds: appState.masteredIds,
-          flashcardMode: appState.flashcardMode,
-          flashcardDir: appState.flashcardDir,
-          flashcardFilter: appState.flashcardFilter,
-          ex1Answers: appState.ex1Answers,
-          ex1Checked: appState.ex1Checked,
-          ex2Answers: appState.ex2Answers,
-          ex2Checked: appState.ex2Checked,
-          ex3Answers: appState.ex3Answers,
-          ex3Checked: appState.ex3Checked
-        });
-      }
-    }
-
-    function renderMetrics() {
-      const masteredCount = appState.masteredIds.length;
-      const masteredEl = document.getElementById(`metric-mastered`);
-      const masteredCap = document.getElementById(`metric-mastered-caption`);
-      if (masteredEl) masteredEl.textContent = masteredCount + ` / 36`;
-      if (masteredCap) {
-        if (masteredCount === 0) masteredCap.textContent = `Почніть із першої картки`;
-        else if (masteredCount === 36) masteredCap.textContent = `Усі дієслова вивчено!`;
-        else masteredCap.textContent = `Залишилось повторити: ` + (36 - masteredCount);
-      }
-
-      let correctTotal = 0;
-      let checkedTotal = 0;
-
-      if (appState.ex1Checked) {
-        checkedTotal += EX1_DATA.length;
-        for (let i = 0; i < EX1_DATA.length; i++) {
-          if (appState.ex1Answers[i] === EX1_DATA[i].answer) correctTotal++;
-        }
-      }
-      if (appState.ex2Checked) {
-        checkedTotal += EX2_DATA.length;
-        for (let i = 0; i < EX2_DATA.length; i++) {
-          if (isEx2ItemCorrect(i)) correctTotal++;
-        }
-      }
-      if (appState.ex3Checked) {
-        checkedTotal += EX3_ANSWERS.length;
-        for (let i = 0; i < EX3_ANSWERS.length; i++) {
-          if (appState.ex3Answers[i] === EX3_ANSWERS[i]) correctTotal++;
-        }
-      }
-
-      const exEl = document.getElementById(`metric-exercises`);
-      const exCap = document.getElementById(`metric-exercises-caption`);
-      const accEl = document.getElementById(`metric-accuracy`);
-      const accCap = document.getElementById(`metric-accuracy-caption`);
-
-      if (exEl) exEl.textContent = correctTotal + ` / 34`;
-      if (exCap) {
-        if (checkedTotal === 0) exCap.textContent = `3 інтерактивні вправи`;
-        else exCap.textContent = `Перевірено завдань: ` + checkedTotal + ` з 34`;
-      }
-      if (accEl) {
-        if (checkedTotal === 0) accEl.textContent = `—`;
-        else accEl.textContent = Math.round((correctTotal / checkedTotal) * 100) + `%`;
-      }
-      if (accCap) {
-        if (checkedTotal === 0) accCap.textContent = `Без підглядання відповідей`;
-        else if (correctTotal === checkedTotal) accCap.textContent = `Бездоганний результат!`;
-        else accCap.textContent = `Виправте помилки та перевірте ще раз`;
-      }
-    }
 
     function escapeHtml(str) {
       return String(str)
         .replace(/&/g, `&amp;`)
         .replace(/</g, `&lt;`)
         .replace(/>/g, `&gt;`)
-        .replace(/"/g, `&quot;`);
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
     }
 
-    function renderFlashcard() {
-      const modeSingleBtn = document.getElementById(`mode-single`);
-      const modePairBtn = document.getElementById(`mode-pair`);
-      const dirGroup = document.getElementById(`direction-group`);
-      const dirEsUk = document.getElementById(`dir-es-uk`);
-      const dirUkEs = document.getElementById(`dir-uk-es`);
-      const filterEl = document.getElementById(`flashcard-filter`);
+    function normalizeSpanish(str) {
+      return String(str || ``)
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, ` `);
+    }
 
-      if (modeSingleBtn) modeSingleBtn.setAttribute(`aria-pressed`, String(appState.flashcardMode === `single`));
-      if (modePairBtn) modePairBtn.setAttribute(`aria-pressed`, String(appState.flashcardMode === `pair`));
-      if (dirGroup) dirGroup.style.display = appState.flashcardMode === `single` ? `grid` : `none`;
-      if (dirEsUk) dirEsUk.setAttribute(`aria-pressed`, String(appState.flashcardDir === `es-uk`));
-      if (dirUkEs) dirUkEs.setAttribute(`aria-pressed`, String(appState.flashcardDir === `uk-es`));
-      if (filterEl) filterEl.value = appState.flashcardFilter;
-
-      const cardBtn = document.getElementById(`flashcard-btn`);
-      const badgesEl = document.getElementById(`card-badges`);
-      const counterEl = document.getElementById(`card-counter`);
-      const mainEl = document.getElementById(`card-main-content`);
-      const hintEl = document.getElementById(`card-flip-hint`);
-      const statusEl = document.getElementById(`card-mastery-status`);
-      const prevBtn = document.getElementById(`prev-card-btn`);
-      const nextBtn = document.getElementById(`next-card-btn`);
-      const reviewBtn = document.getElementById(`mark-review-btn`);
-      const knownBtn = document.getElementById(`mark-known-btn`);
-
-      const item = getCurrentItem();
-      const total = appState.deckOrder.length;
-
-      if (!item || total === 0) {
-        if (cardBtn) cardBtn.classList.remove(`is-flipped`);
-        if (badgesEl) badgesEl.innerHTML = `<span class="latin-tag badge-emerald">Готово</span>`;
-        if (counterEl) counterEl.textContent = `0 / 0`;
-        if (mainEl) {
-          mainEl.innerHTML = `<p class="card-verb-display">Усі картки в цьому фільтрі вивчено</p><p class="card-contrast-note">Оберіть фільтр «Усі дієслова (1–18)», щоб повторити весь набір, або перейдіть до інтерактивних вправ нижче.</p>`;
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Ignore transient host persistence errors
         }
-        if (hintEl) hintEl.textContent = `Список для повторення порожній`;
-        if (statusEl) statusEl.textContent = ``;
-        if (prevBtn) prevBtn.disabled = true;
-        if (nextBtn) nextBtn.disabled = true;
-        if (reviewBtn) reviewBtn.disabled = true;
-        if (knownBtn) knownBtn.disabled = true;
-        renderPairChips(null);
-        return;
       }
+    }
 
-      if (prevBtn) prevBtn.disabled = total <= 1;
-      if (nextBtn) nextBtn.disabled = total <= 1;
-      if (reviewBtn) reviewBtn.disabled = false;
-      if (knownBtn) knownBtn.disabled = false;
+    function getAllSingleCards() {
+      const map = {};
+      VERB_PAIRS.forEach(p => {
+        map[`${p.id}_no`] = {
+          key: `${p.id}_no`,
+          pairId: p.id,
+          part: p.part,
+          isSe: false,
+          verb: p.noSe.verb,
+          uk: p.noSe.uk,
+          examples: p.noSe.examples
+        };
+        map[`${p.id}_se`] = {
+          key: `${p.id}_se`,
+          pairId: p.id,
+          part: p.part,
+          isSe: true,
+          verb: p.withSe.verb,
+          uk: p.withSe.uk,
+          examples: p.withSe.examples
+        };
+      });
+      return map;
+    }
 
-      if (cardBtn) {
-        if (appState.isFlipped) cardBtn.classList.add(`is-flipped`);
-        else cardBtn.classList.remove(`is-flipped`);
+    function getFilteredDeck() {
+      if (appState.cardViewMode === `pairs`) {
+        const pairMap = {};
+        VERB_PAIRS.forEach(p => { pairMap[p.id] = p; });
+        return appState.deckOrderPairs
+          .map(id => pairMap[id])
+          .filter(Boolean)
+          .filter(p => {
+            if (appState.deckFilter === `part1`) return p.part === 1;
+            if (appState.deckFilter === `part2`) return p.part === 2;
+            if (appState.deckFilter === `learning`) return !appState.knownPairs[p.id];
+            return true;
+          });
+      } else {
+        const singleMap = getAllSingleCards();
+        return appState.deckOrderSingle
+          .map(key => singleMap[key])
+          .filter(Boolean)
+          .filter(c => {
+            if (appState.deckFilter === `part1`) return c.part === 1;
+            if (appState.deckFilter === `part2`) return c.part === 2;
+            if (appState.deckFilter === `learning`) return !appState.knownSingles[c.key];
+            return true;
+          });
       }
+    }
 
-      if (counterEl) counterEl.textContent = (appState.cardIndex + 1) + ` / ` + total;
+    function updateMetrics() {
+      const knownPairsCount = VERB_PAIRS.filter(p => Boolean(appState.knownPairs[p.id])).length;
+      const singleKeys = VERB_PAIRS.flatMap(p => [`${p.id}_no`, `${p.id}_se`]);
+      const knownSinglesCount = singleKeys.filter(k => Boolean(appState.knownSingles[k])).length;
 
-      if (appState.flashcardMode === `pair`) {
-        const bothMastered = appState.masteredIds.indexOf(item.base.id) !== -1 && appState.masteredIds.indexOf(item.se.id) !== -1;
-        if (badgesEl) {
-          badgesEl.innerHTML = `<span class="latin-tag badge-neutral">Пара ` + item.id + ` / 18</span><span class="latin-tag badge-neutral">Частина ` + item.part + `</span>`;
-        }
-        if (statusEl) {
-          statusEl.textContent = bothMastered ? `● Вивчено пару` : `○ На вивченні`;
-        }
-        if (hintEl) {
-          hintEl.textContent = appState.isFlipped ? `Натисніть, щоб повернути лицьовий бік` : `Натисніть картку або Пробіл, щоб побачити переклад обох форм`;
-        }
-        if (mainEl) {
-          if (!appState.isFlipped) {
-            mainEl.innerHTML =
-              `<div class="pair-split">` +
-                `<div class="pair-half is-no-se">` +
-                  `<span class="latin-tag badge-emerald">sin se</span>` +
-                  `<p class="pair-half-verb">` + escapeHtml(item.base.verb) + `</p>` +
-                `</div>` +
-                `<div class="pair-half is-se">` +
-                  `<span class="latin-tag badge-terracotta">con se</span>` +
-                  `<p class="pair-half-verb">` + escapeHtml(item.se.verb) + `</p>` +
-                `</div>` +
-              `</div>`;
-          } else {
-            const baseExamples = item.base.examples.map(function (ex) {
-              return `<p class="card-example-line">• ` + escapeHtml(ex) + `</p>`;
-            }).join(``);
-            const seExamples = item.se.examples.map(function (ex) {
-              return `<p class="card-example-line">• ` + escapeHtml(ex) + `</p>`;
-            }).join(``);
+      const elPairs = document.getElementById(`metric-known-pairs`);
+      const elForms = document.getElementById(`metric-known-forms`);
+      if (elPairs) elPairs.textContent = `${knownPairsCount} / 18`;
+      if (elForms) elForms.textContent = `${knownSinglesCount} / 36 окремих форм`;
 
-            mainEl.innerHTML =
-              `<div class="pair-split">` +
-                `<div class="pair-half is-no-se">` +
-                  `<span class="latin-tag badge-emerald">sin se · ` + escapeHtml(item.base.verb) + `</span>` +
-                  `<p class="card-translation-display">` + escapeHtml(item.base.ukrainian) + `</p>` +
-                  `<p class="card-synonym">` + escapeHtml(item.base.synonym) + `</p>` +
-                  `<div class="card-examples">` + baseExamples + `</div>` +
-                `</div>` +
-                `<div class="pair-half is-se">` +
-                  `<span class="latin-tag badge-terracotta">con se · ` + escapeHtml(item.se.verb) + `</span>` +
-                  `<p class="card-translation-display">` + escapeHtml(item.se.ukrainian) + `</p>` +
-                  `<p class="card-synonym">` + escapeHtml(item.se.synonym) + `</p>` +
-                  `<div class="card-examples">` + seExamples + `</div>` +
-                `</div>` +
-              `</div>`;
-          }
-        }
-        renderPairChips(item.id);
-        return;
-      }
-
-      // Single mode
-      const isMastered = appState.masteredIds.indexOf(item.key) !== -1;
-      if (badgesEl) {
-        const seBadge = item.hasSe
-          ? `<span class="latin-tag badge-terracotta">con se</span>`
-          : `<span class="latin-tag badge-emerald">sin se</span>`;
-        badgesEl.innerHTML = seBadge + `<span class="latin-tag badge-neutral">Пара ` + item.pairId + ` · Ч.` + item.part + `</span>`;
-      }
-      if (statusEl) {
-        statusEl.textContent = isMastered ? `● Знаю` : `○ Повторити`;
-      }
-      if (hintEl) {
-        hintEl.textContent = appState.isFlipped ? `Натисніть, щоб повернути лицьовий бік` : `Натисніть картку або Пробіл, щоб перевернути`;
-      }
-
-      if (mainEl) {
-        const examplesHtml = item.examples.map(function (ex) {
-          return `<p class="card-example-line"><strong>Приклад:</strong> ` + escapeHtml(ex) + `</p>`;
-        }).join(``);
-
-        if (!appState.isFlipped) {
-          if (appState.flashcardDir === `es-uk`) {
-            mainEl.innerHTML = `<p class="card-verb-display">` + escapeHtml(item.verb) + `</p>`;
-          } else {
-            mainEl.innerHTML = `<p class="card-translation-display">` + escapeHtml(item.ukrainian) + `</p>`;
-          }
+      const pillProgress = document.getElementById(`deck-progress-pill`);
+      if (pillProgress) {
+        if (appState.cardViewMode === `pairs`) {
+          pillProgress.textContent = `Позначено «Знаю»: ${knownPairsCount} з 18`;
         } else {
-          if (appState.flashcardDir === `es-uk`) {
-            mainEl.innerHTML =
-              `<p class="card-translation-display">` + escapeHtml(item.ukrainian) + `</p>` +
-              `<p class="card-synonym">` + escapeHtml(item.synonym) + `</p>` +
-              `<div class="card-examples">` + examplesHtml + `</div>` +
-              `<p class="card-contrast-note">Порівняйте: <strong>` + escapeHtml(item.otherVerb) + `</strong> — ` + escapeHtml(item.otherUkrainian) + `</p>`;
-          } else {
-            mainEl.innerHTML =
-              `<p class="card-verb-display">` + escapeHtml(item.verb) + `</p>` +
-              `<p class="card-synonym">` + escapeHtml(item.synonym) + `</p>` +
-              `<div class="card-examples">` + examplesHtml + `</div>` +
-              `<p class="card-contrast-note">Порівняйте: <strong>` + escapeHtml(item.otherVerb) + `</strong> — ` + escapeHtml(item.otherUkrainian) + `</p>`;
-          }
+          pillProgress.textContent = `Позначено «Знаю»: ${knownSinglesCount} з 36`;
         }
       }
-      renderPairChips(item.pairId);
+
+      const s1 = appState.ex1Checked ? computeScore(1) : 0;
+      const s2 = appState.ex2Checked ? computeScore(2) : 0;
+      const s3 = appState.ex3Checked ? computeScore(3) : 0;
+
+      const elExTotal = document.getElementById(`metric-ex-total`);
+      const elExStatus = document.getElementById(`metric-ex-status`);
+      const anyChecked = appState.ex1Checked || appState.ex2Checked || appState.ex3Checked;
+      if (elExTotal) elExTotal.textContent = `${s1 + s2 + s3} / 36`;
+      if (elExStatus) {
+        elExStatus.textContent = anyChecked ? `Балів у перевірених вправах` : `Перевірте вправи`;
+      }
+
+      const elModeVal = document.getElementById(`metric-active-mode`);
+      const elModeNote = document.getElementById(`metric-mode-note`);
+      if (elModeVal && elModeNote) {
+        if (appState.mode === `flashcards`) {
+          elModeVal.textContent = `Картки`;
+          elModeNote.textContent = `Режим заучування`;
+        } else {
+          elModeVal.textContent = `Вправи`;
+          elModeNote.textContent = `Контроль без підказок`;
+        }
+      }
+
+      const pill1 = document.getElementById(`score-pill-1`);
+      const pill2 = document.getElementById(`score-pill-2`);
+      const pill3 = document.getElementById(`score-pill-3`);
+      if (pill1) pill1.textContent = appState.ex1Checked ? `${s1} / 12` : `— / 12`;
+      if (pill2) pill2.textContent = appState.ex2Checked ? `${s2} / 12` : `— / 12`;
+      if (pill3) pill3.textContent = appState.ex3Checked ? `${s3} / 12` : `— / 12`;
     }
 
-    function renderPairChips(activePairId) {
-      const container = document.getElementById(`pair-chips`);
-      if (!container) return;
-      const html = VERB_PAIRS.map(function (pair) {
-        const baseDone = appState.masteredIds.indexOf(pair.base.id) !== -1;
-        const seDone = appState.masteredIds.indexOf(pair.se.id) !== -1;
-        let dotClass = `mastery-dot`;
-        if (baseDone && seDone) dotClass += ` is-full`;
-        else if (baseDone || seDone) dotClass += ` is-partial`;
-        const activeClass = pair.id === activePairId ? ` is-active` : ``;
-        return `<button type="button" class="pair-chip` + activeClass + `" onclick="jumpToPair(` + pair.id + `)">` +
-          `<span class="` + dotClass + `" aria-hidden="true"></span>` +
-          `<span>` + pair.id + `. ` + escapeHtml(pair.base.verb) + ` / ` + escapeHtml(pair.se.verb) + `</span>` +
-          `</button>`;
-      }).join(``);
-      container.innerHTML = html;
-    }
+    function switchMode(mode) {
+      appState.mode = mode === `exercises` ? `exercises` : `flashcards`;
+      const tabFlash = document.getElementById(`tab-flashcards`);
+      const tabEx = document.getElementById(`tab-exercises`);
+      const panelFlash = document.getElementById(`panel-flashcards`);
+      const panelEx = document.getElementById(`panel-exercises`);
 
-    function setFlashcardMode(mode) {
-      appState.flashcardMode = mode;
-      rebuildDeck();
-      renderFlashcard();
+      if (tabFlash && tabEx && panelFlash && panelEx) {
+        const isFlash = appState.mode === `flashcards`;
+        tabFlash.classList.toggle(`is-active`, isFlash);
+        tabFlash.setAttribute(`aria-selected`, isFlash ? `true` : `false`);
+        tabEx.classList.toggle(`is-active`, !isFlash);
+        tabEx.setAttribute(`aria-selected`, !isFlash ? `true` : `false`);
+        panelFlash.hidden = !isFlash;
+        panelEx.hidden = isFlash;
+      }
+      updateMetrics();
       persistState();
     }
 
-    function setFlashcardDir(dir) {
-      appState.flashcardDir = dir;
+    function setCardViewMode(viewMode) {
+      appState.cardViewMode = viewMode === `single` ? `single` : `pairs`;
+      appState.currentIndex = 0;
       appState.isFlipped = false;
-      renderFlashcard();
+
+      const btnPairs = document.getElementById(`view-pairs`);
+      const btnSingle = document.getElementById(`view-single`);
+      if (btnPairs) btnPairs.classList.toggle(`is-active`, appState.cardViewMode === `pairs`);
+      if (btnSingle) btnSingle.classList.toggle(`is-active`, appState.cardViewMode === `single`);
+
+      renderFlashcards();
+      updateMetrics();
       persistState();
     }
 
-    function setFlashcardFilter(val) {
-      appState.flashcardFilter = val;
-      rebuildDeck();
-      renderFlashcard();
+    function setDeckFilter(filter) {
+      appState.deckFilter = filter;
+      appState.currentIndex = 0;
+      appState.isFlipped = false;
+      updateFilterButtons();
+      renderFlashcards();
       persistState();
+    }
+
+    function updateFilterButtons() {
+      const filters = [`all`, `part1`, `part2`, `learning`];
+      filters.forEach(f => {
+        const el = document.getElementById(`filter-${f}`);
+        if (el) el.classList.toggle(`is-active`, appState.deckFilter === f);
+      });
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
     }
 
     function shuffleDeck() {
-      const arr = appState.deckOrder.slice();
-      for (let i = arr.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        const tmp = arr[i];
-        arr[i] = arr[j];
-        arr[j] = tmp;
+      if (appState.cardViewMode === `pairs`) {
+        appState.deckOrderPairs = shuffleArray(appState.deckOrderPairs);
+      } else {
+        appState.deckOrderSingle = shuffleArray(appState.deckOrderSingle);
       }
-      appState.deckOrder = arr;
-      appState.cardIndex = 0;
+      appState.currentIndex = 0;
       appState.isFlipped = false;
-      renderFlashcard();
+      renderFlashcards();
+      persistState();
     }
 
     function flipCard() {
-      if (appState.deckOrder.length === 0) return;
+      const deck = getFilteredDeck();
+      if (!deck.length) return;
       appState.isFlipped = !appState.isFlipped;
-      renderFlashcard();
-    }
-
-    function nextCard() {
-      const len = appState.deckOrder.length;
-      if (len <= 1) return;
-      appState.cardIndex = (appState.cardIndex + 1) % len;
-      appState.isFlipped = false;
-      renderFlashcard();
+      const btn = document.getElementById(`active-flashcard-btn`);
+      if (btn) {
+        btn.classList.toggle(`is-flipped`, appState.isFlipped);
+        btn.setAttribute(`aria-pressed`, appState.isFlipped ? `true` : `false`);
+      }
+      persistState();
     }
 
     function prevCard() {
-      const len = appState.deckOrder.length;
-      if (len <= 1) return;
-      appState.cardIndex = (appState.cardIndex - 1 + len) % len;
+      const deck = getFilteredDeck();
+      if (!deck.length) return;
+      appState.currentIndex = (appState.currentIndex - 1 + deck.length) % deck.length;
       appState.isFlipped = false;
-      renderFlashcard();
-    }
-
-    function jumpToPair(pairId) {
-      if (appState.flashcardFilter === `review`) {
-        appState.flashcardFilter = `all`;
-      } else if (appState.flashcardFilter === `part1` && pairId > 8) {
-        appState.flashcardFilter = `all`;
-      } else if (appState.flashcardFilter === `part2` && pairId <= 8) {
-        appState.flashcardFilter = `all`;
-      }
-      const targetKey = appState.flashcardMode === `pair` ? String(pairId) : pairId + `-no`;
-      rebuildDeck(targetKey);
-      renderFlashcard();
+      renderFlashcards();
       persistState();
     }
 
-    function markCurrentCard(known) {
-      const item = getCurrentItem();
-      if (!item) return;
-      const idsToUpdate = appState.flashcardMode === `pair` ? [item.base.id, item.se.id] : [item.key];
-      for (let i = 0; i < idsToUpdate.length; i++) {
-        const id = idsToUpdate[i];
-        const idx = appState.masteredIds.indexOf(id);
-        if (known && idx === -1) {
-          appState.masteredIds.push(id);
-        } else if (!known && idx !== -1) {
-          appState.masteredIds.splice(idx, 1);
-        }
-      }
-
-      const prevIndex = appState.cardIndex;
-      if (appState.flashcardFilter === `review`) {
-        rebuildDeck();
-        if (appState.deckOrder.length > 0) {
-          appState.cardIndex = prevIndex % appState.deckOrder.length;
-        }
-      } else if (appState.deckOrder.length > 1) {
-        appState.cardIndex = (appState.cardIndex + 1) % appState.deckOrder.length;
-      }
+    function nextCard() {
+      const deck = getFilteredDeck();
+      if (!deck.length) return;
+      appState.currentIndex = (appState.currentIndex + 1) % deck.length;
       appState.isFlipped = false;
-      renderFlashcard();
-      renderMetrics();
+      renderFlashcards();
       persistState();
     }
 
-    // EXERCISE 1
-    function renderEx1() {
-      const container = document.getElementById(`ex1-container`);
-      if (!container) return;
+    function goToCard(idx) {
+      const deck = getFilteredDeck();
+      if (idx < 0 || idx >= deck.length) return;
+      appState.currentIndex = idx;
+      appState.isFlipped = false;
+      renderFlashcards();
+      persistState();
+    }
 
-      let correctCount = 0;
-      const html = EX1_DATA.map(function (item, idx) {
-        const userVal = appState.ex1Answers[idx] || ``;
-        const isCorrect = appState.ex1Checked && userVal === item.answer;
-        const isIncorrect = appState.ex1Checked && userVal !== item.answer;
-        if (isCorrect) correctCount++;
-
-        let itemClass = `ex-item`;
-        if (isCorrect) itemClass += ` is-correct`;
-        else if (isIncorrect) itemClass += ` is-incorrect`;
-
-        const blankText = userVal ? escapeHtml(userVal) : `______`;
-        const optionsHtml = item.options.map(function (opt) {
-          const pressed = userVal === opt ? `true` : `false`;
-          return `<button type="button" class="choice-btn" aria-pressed="` + pressed + `" onclick="selectEx1(` + idx + `, '` + opt + `')">` + escapeHtml(opt) + `</button>`;
-        }).join(``);
-
-        let statusHtml = ``;
-        if (isCorrect) statusHtml = `<span class="ex-status ok">✓ Correcto</span>`;
-        else if (isIncorrect) statusHtml = `<span class="ex-status bad">✗ Incorrecto</span>`;
-
-        return `<div class="` + itemClass + `">` +
-          `<div class="ex-item-row">` +
-            `<p class="ex-sentence"><span class="ex-num">` + (idx + 1) + `.</span> ` + escapeHtml(item.before) + ` <span class="ex-blank-pill">` + blankText + `</span> ` + escapeHtml(item.after) + `</p>` +
-            `<div class="choice-group" role="group" aria-label="Pregunta ` + (idx + 1) + `">` + optionsHtml + `</div>` +
-          `</div>` +
-          statusHtml +
-        `</div>`;
-      }).join(``);
-
-      container.innerHTML = html;
-
-      const scoreEl = document.getElementById(`ex1-score`);
-      const fbEl = document.getElementById(`ex1-feedback`);
-      if (scoreEl) {
-        if (!appState.ex1Checked) {
-          scoreEl.textContent = `Не перевірено`;
-          scoreEl.classList.remove(`is-perfect`);
-        } else {
-          scoreEl.textContent = correctCount + ` / ` + EX1_DATA.length;
-          if (correctCount === EX1_DATA.length) scoreEl.classList.add(`is-perfect`);
-          else scoreEl.classList.remove(`is-perfect`);
-        }
+    function markCardStatus(known) {
+      const deck = getFilteredDeck();
+      if (!deck.length) return;
+      const item = deck[appState.currentIndex];
+      if (appState.cardViewMode === `pairs`) {
+        appState.knownPairs[item.id] = known;
+      } else {
+        appState.knownSingles[item.key] = known;
       }
-      if (fbEl) {
-        if (!appState.ex1Checked) {
-          fbEl.textContent = ``;
-          fbEl.className = `feedback-inline`;
-        } else if (correctCount === EX1_DATA.length) {
-          fbEl.textContent = `Чудово! Усі 12 речень виконано без помилок.`;
-          fbEl.className = `feedback-inline is-ok`;
-        } else {
-          fbEl.textContent = `Правильно: ` + correctCount + ` з ` + EX1_DATA.length + `. Перегляньте позначені речення та спробуйте ще раз.`;
-          fbEl.className = `feedback-inline is-warn`;
+      if (appState.deckFilter === `learning` && known) {
+        const nextDeck = getFilteredDeck();
+        if (appState.currentIndex >= nextDeck.length) {
+          appState.currentIndex = Math.max(0, nextDeck.length - 1);
         }
+        appState.isFlipped = false;
       }
-    }
-
-    function selectEx1(idx, val) {
-      appState.ex1Answers[idx] = val;
-      appState.ex1Checked = false;
-      renderEx1();
-      renderMetrics();
+      renderFlashcards();
+      updateMetrics();
       persistState();
     }
 
-    function checkEx1() {
-      appState.ex1Checked = true;
-      renderEx1();
-      renderMetrics();
-      persistState();
-    }
+    function renderFlashcards() {
+      const mount = document.getElementById(`flashcard-mount`);
+      const actions = document.getElementById(`flashcard-actions`);
+      const dotsEl = document.getElementById(`deck-dots`);
+      if (!mount || !actions || !dotsEl) return;
 
-    function clearEx1() {
-      appState.ex1Answers = new Array(EX1_DATA.length).fill(``);
-      appState.ex1Checked = false;
-      renderEx1();
-      renderMetrics();
-      persistState();
-    }
-
-    // EXERCISE 2
-    function normalizeSpanish(str) {
-      return String(str || ``).trim().toLowerCase().replace(/\s+/g, ` `);
-    }
-
-    function isEx2ItemCorrect(idx) {
-      const val = normalizeSpanish(appState.ex2Answers[idx]);
-      if (!val) return false;
-      return EX2_DATA[idx].answers.indexOf(val) !== -1;
-    }
-
-    function renderEx2() {
-      const container = document.getElementById(`ex2-container`);
-      if (!container) return;
-
-      let correctCount = 0;
-      const html = EX2_DATA.map(function (item, idx) {
-        const val = appState.ex2Answers[idx] || ``;
-        const isCorrect = appState.ex2Checked && isEx2ItemCorrect(idx);
-        const isIncorrect = appState.ex2Checked && !isEx2ItemCorrect(idx);
-        if (isCorrect) correctCount++;
-
-        let itemClass = `ex-item`;
-        if (isCorrect) itemClass += ` is-correct`;
-        else if (isIncorrect) itemClass += ` is-incorrect`;
-
-        let statusHtml = ``;
-        if (isCorrect) statusHtml = `<span class="ex-status ok">✓ Correcto</span>`;
-        else if (isIncorrect) statusHtml = `<span class="ex-status bad">✗ Incorrecto</span>`;
-
-        return `<div class="` + itemClass + `">` +
-          `<label class="ex2-label" for="ex2-input-` + idx + `">` +
-            `<span class="ex-num">` + (idx + 1) + `.</span> ` +
-            escapeHtml(item.before) + ` ______ ` + escapeHtml(item.after) + ` ` +
-            `<span class="ex2-prompt-verb">` + escapeHtml(item.prompt) + `</span>` +
-          `</label>` +
-          `<div class="ex2-input-row">` +
-            `<input id="ex2-input-` + idx + `" type="text" class="text-input" autocomplete="off" autocapitalize="none" spellcheck="false" value="` + escapeHtml(val) + `" oninput="updateEx2(` + idx + `, this.value)">` +
-          `</div>` +
-          statusHtml +
-        `</div>`;
-      }).join(``);
-
-      container.innerHTML = html;
-      updateEx2Summary(correctCount);
-    }
-
-    function updateEx2Summary(correctCount) {
-      const scoreEl = document.getElementById(`ex2-score`);
-      const fbEl = document.getElementById(`ex2-feedback`);
-      if (scoreEl) {
-        if (!appState.ex2Checked) {
-          scoreEl.textContent = `Не перевірено`;
-          scoreEl.classList.remove(`is-perfect`);
-        } else {
-          scoreEl.textContent = correctCount + ` / ` + EX2_DATA.length;
-          if (correctCount === EX2_DATA.length) scoreEl.classList.add(`is-perfect`);
-          else scoreEl.classList.remove(`is-perfect`);
-        }
-      }
-      if (fbEl) {
-        if (!appState.ex2Checked) {
-          fbEl.textContent = ``;
-          fbEl.className = `feedback-inline`;
-        } else if (correctCount === EX2_DATA.length) {
-          fbEl.textContent = `Відмінно! Усі 12 форм у Presente вписано правильно.`;
-          fbEl.className = `feedback-inline is-ok`;
-        } else {
-          fbEl.textContent = `Правильно: ` + correctCount + ` з ` + EX2_DATA.length + `. Перегляньте позначені речення та спробуйте ще раз.`;
-          fbEl.className = `feedback-inline is-warn`;
-        }
-      }
-    }
-
-    function updateEx2(idx, val) {
-      appState.ex2Answers[idx] = val;
-      if (appState.ex2Checked) {
-        appState.ex2Checked = false;
-        const inputs = document.querySelectorAll(`#ex2-container .ex-item`);
-        for (let i = 0; i < inputs.length; i++) {
-          inputs[i].classList.remove(`is-correct`, `is-incorrect`);
-          const st = inputs[i].querySelector(`.ex-status`);
-          if (st) st.remove();
-        }
-        updateEx2Summary(0);
-        renderMetrics();
-      }
-      persistState();
-    }
-
-    function checkEx2() {
-      appState.ex2Checked = true;
-      renderEx2();
-      renderMetrics();
-      persistState();
-    }
-
-    function clearEx2() {
-      appState.ex2Answers = new Array(EX2_DATA.length).fill(``);
-      appState.ex2Checked = false;
-      renderEx2();
-      renderMetrics();
-      persistState();
-    }
-
-    // EXERCISE 3
-    function renderEx3() {
-      const container = document.getElementById(`ex3-container`);
-      if (!container) return;
-
-      let correctCount = 0;
-      const html = EX3_STORIES.map(function (story) {
-        const bodyHtml = story.segments.map(function (seg) {
-          if (typeof seg === `string`) return escapeHtml(seg);
-          const id = seg.id;
-          const userVal = appState.ex3Answers[id] || ``;
-          const isCorrect = appState.ex3Checked && userVal === seg.answer;
-          const isIncorrect = appState.ex3Checked && userVal !== seg.answer;
-          if (isCorrect) correctCount++;
-
-          let selClass = `cloze-select`;
-          if (isCorrect) selClass += ` is-correct`;
-          else if (isIncorrect) selClass += ` is-incorrect`;
-
-          const optionsHtml = [`<option value="">—</option>`].concat(
-            seg.options.map(function (opt) {
-              const selected = userVal === opt ? ` selected` : ``;
-              return `<option value="` + escapeHtml(opt) + `"` + selected + `>` + escapeHtml(opt) + `</option>`;
-            })
-          ).join(``);
-
-          return `<select class="` + selClass + `" aria-label="Espacio ` + (id + 1) + `" onchange="updateEx3(` + id + `, this.value)">` + optionsHtml + `</select>`;
-        }).join(``);
-
-        return `<div class="story-card">` +
-          `<h4 class="story-title">` + escapeHtml(story.title) + `</h4>` +
-          `<p class="story-body">` + bodyHtml + `</p>` +
-        `</div>`;
-      }).join(``);
-
-      container.innerHTML = html;
-
-      const scoreEl = document.getElementById(`ex3-score`);
-      const fbEl = document.getElementById(`ex3-feedback`);
-      if (scoreEl) {
-        if (!appState.ex3Checked) {
-          scoreEl.textContent = `Не перевірено`;
-          scoreEl.classList.remove(`is-perfect`);
-        } else {
-          scoreEl.textContent = correctCount + ` / ` + EX3_ANSWERS.length;
-          if (correctCount === EX3_ANSWERS.length) scoreEl.classList.add(`is-perfect`);
-          else scoreEl.classList.remove(`is-perfect`);
-        }
-      }
-      if (fbEl) {
-        if (!appState.ex3Checked) {
-          fbEl.textContent = ``;
-          fbEl.className = `feedback-inline`;
-        } else if (correctCount === EX3_ANSWERS.length) {
-          fbEl.textContent = `Браво! Обидві історії заповнено без жодної помилки.`;
-          fbEl.className = `feedback-inline is-ok`;
-        } else {
-          fbEl.textContent = `Правильно: ` + correctCount + ` з ` + EX3_ANSWERS.length + `. Виправте червоні пропуски й перевірте знову.`;
-          fbEl.className = `feedback-inline is-warn`;
-        }
-      }
-    }
-
-    function updateEx3(idx, val) {
-      appState.ex3Answers[idx] = val;
-      appState.ex3Checked = false;
-      renderEx3();
-      renderMetrics();
-      persistState();
-    }
-
-    function checkEx3() {
-      appState.ex3Checked = true;
-      renderEx3();
-      renderMetrics();
-      persistState();
-    }
-
-    function clearEx3() {
-      appState.ex3Answers = new Array(EX3_ANSWERS.length).fill(``);
-      appState.ex3Checked = false;
-      renderEx3();
-      renderMetrics();
-      persistState();
-    }
-
-    // Two-step inline reset (no confirm())
-    function handleResetAll(btn) {
-      if (!btn) return;
-      if (btn.dataset.armed !== `true`) {
-        btn.dataset.armed = `true`;
-        btn.textContent = `Підтвердити скидання?`;
-        setTimeout(function () {
-          if (btn.dataset.armed === `true`) {
-            btn.dataset.armed = `false`;
-            btn.textContent = `Скинути прогрес`;
-          }
-        }, 4000);
+      const deck = getFilteredDeck();
+      if (!deck.length) {
+        actions.hidden = true;
+        dotsEl.innerHTML = ``;
+        mount.innerHTML = `
+          <div class="empty-state">
+            <h3 class="section-title">Усі картки в цій групі вже позначені як «Знаю»</h3>
+            <p class="section-desc">Оберіть «Усі», щоб повторити весь набір, або перейдіть до практичних вправ.</p>
+            <button type="button" class="btn btn-primary" onclick="setDeckFilter('all')">Показати всі картки</button>
+          </div>
+        `;
         return;
       }
-      btn.dataset.armed = `false`;
-      btn.textContent = `Скинути прогрес`;
-      appState.masteredIds = [];
-      appState.ex1Answers = new Array(EX1_DATA.length).fill(``);
+
+      actions.hidden = false;
+      if (appState.currentIndex >= deck.length) appState.currentIndex = 0;
+      const current = deck[appState.currentIndex];
+      const isKnown = appState.cardViewMode === `pairs`
+        ? Boolean(appState.knownPairs[current.id])
+        : Boolean(appState.knownSingles[current.key]);
+
+      const markKnownBtn = document.getElementById(`btn-mark-known`);
+      const markLearningBtn = document.getElementById(`btn-mark-learning`);
+      if (markKnownBtn) markKnownBtn.classList.toggle(`is-selected`, isKnown);
+      if (markLearningBtn) markLearningBtn.classList.toggle(`is-selected`, !isKnown);
+
+      let frontContent = ``;
+      let backContent = ``;
+
+      if (appState.cardViewMode === `pairs`) {
+        frontContent = `
+          <div class="pair-display">
+            <div class="verb-pillar">
+              <span class="verb-tag">без se</span>
+              <span class="verb-word" lang="es">${escapeHtml(current.noSe.verb)}</span>
+            </div>
+            <div class="verb-pillar with-se">
+              <span class="verb-tag">з se</span>
+              <span class="verb-word" lang="es">${escapeHtml(current.withSe.verb)}</span>
+            </div>
+          </div>
+        `;
+        const noEx = current.noSe.examples.map(ex => `<li lang="es">${escapeHtml(ex)}</li>`).join(``);
+        const seEx = current.withSe.examples.map(ex => `<li lang="es">${escapeHtml(ex)}</li>`).join(``);
+        backContent = `
+          <div class="translation-block without-se">
+            <div class="translation-head">
+              <span class="badge-emerald">без se</span>
+              <span class="translation-verb" lang="es">${escapeHtml(current.noSe.verb)}</span>
+            </div>
+            <p class="translation-uk">${escapeHtml(current.noSe.uk)}</p>
+            <ul class="translation-examples">${noEx}</ul>
+          </div>
+          <div class="translation-block with-se">
+            <div class="translation-head">
+              <span class="badge-terracotta">з se</span>
+              <span class="translation-verb" lang="es">${escapeHtml(current.withSe.verb)}</span>
+            </div>
+            <p class="translation-uk">${escapeHtml(current.withSe.uk)}</p>
+            <ul class="translation-examples">${seEx}</ul>
+          </div>
+        `;
+      } else {
+        const badgeClass = current.isSe ? `badge-terracotta` : `badge-emerald`;
+        const tagText = current.isSe ? `з se` : `без se`;
+        const blockClass = current.isSe ? `with-se` : `without-se`;
+        const exHtml = current.examples.map(ex => `<li lang="es">${escapeHtml(ex)}</li>`).join(``);
+
+        frontContent = `
+          <div class="single-display">
+            <span class="${badgeClass}">${tagText}</span>
+            <span class="single-word" lang="es">${escapeHtml(current.verb)}</span>
+          </div>
+        `;
+        backContent = `
+          <div class="translation-block ${blockClass}">
+            <div class="translation-head">
+              <span class="${badgeClass}">${tagText}</span>
+              <span class="translation-verb" lang="es">${escapeHtml(current.verb)}</span>
+            </div>
+            <p class="translation-uk">${escapeHtml(current.uk)}</p>
+            <ul class="translation-examples">${exHtml}</ul>
+          </div>
+        `;
+      }
+
+      const statusBadge = isKnown
+        ? `<span class="badge-emerald">Знаю</span>`
+        : `<span class="badge-terracotta">Ще вчу</span>`;
+
+      mount.innerHTML = `
+        <div class="flashcard-stage">
+          <button
+            type="button"
+            id="active-flashcard-btn"
+            class="flashcard-btn ${appState.isFlipped ? `is-flipped` : ``}"
+            aria-pressed="${appState.isFlipped ? `true` : `false`}"
+            aria-label="Перевернути картку"
+            onclick="flipCard()"
+          >
+            <div class="flashcard-inner">
+              <div class="flashcard-face flashcard-face-front">
+                <div class="flashcard-top">
+                  <span class="flashcard-counter">Частина ${current.part} · Картка ${appState.currentIndex + 1} з ${deck.length}</span>
+                  ${statusBadge}
+                </div>
+                <div class="flashcard-front-body">
+                  ${frontContent}
+                </div>
+                <div class="flashcard-hint-bar">Натисніть, щоб переглянути переклад українською</div>
+              </div>
+              <div class="flashcard-face flashcard-face-back">
+                <div class="flashcard-top">
+                  <span class="flashcard-counter">Частина ${current.part} · Значення</span>
+                  ${statusBadge}
+                </div>
+                <div class="flashcard-back-body">
+                  ${backContent}
+                </div>
+                <div class="flashcard-hint-bar">Натисніть, щоб повернутися до іспанської форми</div>
+              </div>
+            </div>
+          </button>
+        </div>
+      `;
+
+      dotsEl.innerHTML = deck.map((item, idx) => {
+        const known = appState.cardViewMode === `pairs`
+          ? Boolean(appState.knownPairs[item.id])
+          : Boolean(appState.knownSingles[item.key]);
+        const classes = [`deck-dot`];
+        if (known) classes.push(`is-known`);
+        if (idx === appState.currentIndex) classes.push(`is-current`);
+        return `<button type="button" class="${classes.join(` `)}" onclick="goToCard(${idx})" aria-label="Картка ${idx + 1}">${idx + 1}</button>`;
+      }).join(``);
+    }
+
+    // Practical Exercises Rendering & Checking
+    function getStatusInfo(isChecked, userVal, correctVal, isText) {
+      if (!isChecked) return { cls: ``, badge: `` };
+      const val = isText ? normalizeSpanish(userVal) : (userVal || ``);
+      if (!val) {
+        return { cls: `status-blank`, badge: `<span class="q-status-tag blank">Не заповнено</span>` };
+      }
+      if (val === correctVal) {
+        return { cls: `status-correct`, badge: `<span class="q-status-tag correct">Правильно</span>` };
+      }
+      return { cls: `status-wrong`, badge: `<span class="q-status-tag wrong">Неправильно</span>` };
+    }
+
+    function computeScore(exNum) {
+      if (exNum === 1) {
+        return EX1_DATA.reduce((sum, q) => sum + (appState.ex1Answers[q.id] === q.answer ? 1 : 0), 0);
+      }
+      if (exNum === 2) {
+        return EX2_DATA.reduce((sum, q) => sum + (appState.ex2Answers[q.id] === q.answer ? 1 : 0), 0);
+      }
+      if (exNum === 3) {
+        return EX3_DATA.reduce((sum, q) => sum + (normalizeSpanish(appState.ex3Answers[q.id]) === q.answer ? 1 : 0), 0);
+      }
+      return 0;
+    }
+
+    function renderExercise1() {
+      const container = document.getElementById(`ex1-list`);
+      const badge = document.getElementById(`ex1-badge`);
+      if (!container || !badge) return;
+
+      if (appState.ex1Checked) {
+        const score = computeScore(1);
+        badge.textContent = `Результат: ${score} / ${EX1_DATA.length}`;
+        badge.classList.toggle(`is-perfect`, score === EX1_DATA.length);
+      } else {
+        badge.textContent = `Не перевірено`;
+        badge.classList.remove(`is-perfect`);
+      }
+
+      container.innerHTML = EX1_DATA.map((q, idx) => {
+        const userVal = appState.ex1Answers[q.id] || ``;
+        const st = getStatusInfo(appState.ex1Checked, userVal, q.answer, false);
+        const optHtml = q.options.map((opt, oIdx) => {
+          const selected = userVal === opt;
+          return `<button type="button" class="opt-btn ${selected ? `is-selected` : ``}" aria-pressed="${selected ? `true` : `false`}" onclick="selectEx1('${q.id}', ${oIdx})" lang="es">${escapeHtml(opt)}</button>`;
+        }).join(``);
+
+        return `
+          <div class="question-item ${st.cls}">
+            <div class="question-top">
+              <fieldset class="question-fieldset">
+                <legend class="question-prompt">
+                  <span class="q-num">${idx + 1}.</span>
+                  <span lang="es">${escapeHtml(q.before)} ______ ${escapeHtml(q.after)}</span>
+                </legend>
+                <div class="options-row">${optHtml}</div>
+              </fieldset>
+              ${st.badge}
+            </div>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function renderExercise2() {
+      const container = document.getElementById(`ex2-list`);
+      const badge = document.getElementById(`ex2-badge`);
+      if (!container || !badge) return;
+
+      if (appState.ex2Checked) {
+        const score = computeScore(2);
+        badge.textContent = `Результат: ${score} / ${EX2_DATA.length}`;
+        badge.classList.toggle(`is-perfect`, score === EX2_DATA.length);
+      } else {
+        badge.textContent = `Не перевірено`;
+        badge.classList.remove(`is-perfect`);
+      }
+
+      container.innerHTML = EX2_DATA.map((q, idx) => {
+        const userVal = appState.ex2Answers[q.id] || ``;
+        const st = getStatusInfo(appState.ex2Checked, userVal, q.answer, false);
+        const optHtml = q.options.map((opt, oIdx) => {
+          const selected = userVal === opt;
+          return `<button type="button" class="opt-btn ${selected ? `is-selected` : ``}" aria-pressed="${selected ? `true` : `false`}" onclick="selectEx2('${q.id}', ${oIdx})" lang="es">${escapeHtml(opt)}</button>`;
+        }).join(``);
+
+        return `
+          <div class="question-item ${st.cls}">
+            <div class="question-top">
+              <fieldset class="question-fieldset">
+                <legend class="question-prompt">
+                  <span class="q-num">${idx + 1}.</span>
+                  <span lang="es">${escapeHtml(q.sentence)}</span>
+                </legend>
+                <div class="options-grid-4">${optHtml}</div>
+              </fieldset>
+              ${st.badge}
+            </div>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function renderExercise3() {
+      const container = document.getElementById(`ex3-list`);
+      const badge = document.getElementById(`ex3-badge`);
+      if (!container || !badge) return;
+
+      if (appState.ex3Checked) {
+        const score = computeScore(3);
+        badge.textContent = `Результат: ${score} / ${EX3_DATA.length}`;
+        badge.classList.toggle(`is-perfect`, score === EX3_DATA.length);
+      } else {
+        badge.textContent = `Не перевірено`;
+        badge.classList.remove(`is-perfect`);
+      }
+
+      container.innerHTML = EX3_DATA.map((q, idx) => {
+        const userVal = appState.ex3Answers[q.id] || ``;
+        const st = getStatusInfo(appState.ex3Checked, userVal, q.answer, true);
+        const inputId = `input-${q.id}`;
+
+        return `
+          <div class="question-item ${st.cls}">
+            <div class="question-top">
+              <p class="question-prompt">
+                <span class="q-num">${idx + 1}.</span>
+                <span lang="es">${escapeHtml(q.sentence)}</span>
+                <span class="q-pair-tag" lang="es">${escapeHtml(q.pair)}</span>
+              </p>
+              ${st.badge}
+            </div>
+            <div class="input-field-wrap">
+              <label class="input-label" for="${inputId}">Форма дієслова (іспанською):</label>
+              <input
+                type="text"
+                id="${inputId}"
+                class="text-input"
+                lang="es"
+                value="${escapeHtml(userVal)}"
+                autocomplete="off"
+                autocorrect="off"
+                autocapitalize="off"
+                spellcheck="false"
+                oninput="updateEx3('${q.id}', this.value)"
+              >
+            </div>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function selectEx1(qId, optIdx) {
+      const q = EX1_DATA.find(item => item.id === qId);
+      if (!q || optIdx < 0 || optIdx >= q.options.length) return;
+      appState.ex1Answers[qId] = q.options[optIdx];
       appState.ex1Checked = false;
-      appState.ex2Answers = new Array(EX2_DATA.length).fill(``);
-      appState.ex2Checked = false;
-      appState.ex3Answers = new Array(EX3_ANSWERS.length).fill(``);
-      appState.ex3Checked = false;
-      rebuildDeck();
-      renderAll();
+      renderExercise1();
+      updateMetrics();
       persistState();
     }
 
-    function renderAll() {
-      renderFlashcard();
-      renderEx1();
-      renderEx2();
-      renderEx3();
-      renderMetrics();
+    function selectEx2(qId, optIdx) {
+      const q = EX2_DATA.find(item => item.id === qId);
+      if (!q || optIdx < 0 || optIdx >= q.options.length) return;
+      appState.ex2Answers[qId] = q.options[optIdx];
+      appState.ex2Checked = false;
+      renderExercise2();
+      updateMetrics();
+      persistState();
     }
 
-    // Keyboard shortcuts for flashcard study
-    document.addEventListener(`keydown`, function (e) {
-      const activeTag = document.activeElement ? document.activeElement.tagName : ``;
-      if (activeTag === `INPUT` || activeTag === `SELECT` || activeTag === `TEXTAREA`) return;
-      if (e.code === `ArrowRight`) {
-        e.preventDefault();
-        nextCard();
-      } else if (e.code === `ArrowLeft`) {
-        e.preventDefault();
-        prevCard();
-      } else if (e.code === `Space` && activeTag !== `BUTTON` && activeTag !== `A`) {
-        e.preventDefault();
-        flipCard();
+    function updateEx3(qId, val) {
+      appState.ex3Answers[qId] = val;
+      if (appState.ex3Checked) {
+        appState.ex3Checked = false;
+        const badge = document.getElementById(`ex3-badge`);
+        if (badge) {
+          badge.textContent = `Не перевірено`;
+          badge.classList.remove(`is-perfect`);
+        }
+        document.querySelectorAll(`#ex3-list .question-item`).forEach(item => {
+          item.classList.remove(`status-correct`, `status-wrong`, `status-blank`);
+          const tag = item.querySelector(`.q-status-tag`);
+          if (tag) tag.remove();
+        });
+        updateMetrics();
       }
-    });
+      persistState();
+    }
+
+    function checkExercise(exNum) {
+      if (exNum === 1) {
+        appState.ex1Checked = true;
+        renderExercise1();
+      } else if (exNum === 2) {
+        appState.ex2Checked = true;
+        renderExercise2();
+      } else if (exNum === 3) {
+        appState.ex3Checked = true;
+        renderExercise3();
+      }
+      updateMetrics();
+      persistState();
+    }
+
+    function clearExercise(exNum) {
+      if (exNum === 1) {
+        appState.ex1Answers = {};
+        appState.ex1Checked = false;
+        renderExercise1();
+      } else if (exNum === 2) {
+        appState.ex2Answers = {};
+        appState.ex2Checked = false;
+        renderExercise2();
+      } else if (exNum === 3) {
+        appState.ex3Answers = {};
+        appState.ex3Checked = false;
+        renderExercise3();
+      }
+      updateMetrics();
+      persistState();
+    }
+
+    function restoreState(saved) {
+      if (!saved || typeof saved !== `object`) return;
+      if (saved.mode === `flashcards` || saved.mode === `exercises`) appState.mode = saved.mode;
+      if (saved.cardViewMode === `pairs` || saved.cardViewMode === `single`) appState.cardViewMode = saved.cardViewMode;
+      if ([`all`, `part1`, `part2`, `learning`].includes(saved.deckFilter)) appState.deckFilter = saved.deckFilter;
+      if (typeof saved.currentIndex === `number` && saved.currentIndex >= 0) appState.currentIndex = saved.currentIndex;
+      if (typeof saved.isFlipped === `boolean`) appState.isFlipped = saved.isFlipped;
+      if (Array.isArray(saved.deckOrderPairs) && saved.deckOrderPairs.length === VERB_PAIRS.length) {
+        appState.deckOrderPairs = saved.deckOrderPairs;
+      }
+      if (Array.isArray(saved.deckOrderSingle) && saved.deckOrderSingle.length === VERB_PAIRS.length * 2) {
+        appState.deckOrderSingle = saved.deckOrderSingle;
+      }
+      if (saved.knownPairs && typeof saved.knownPairs === `object`) appState.knownPairs = saved.knownPairs;
+      if (saved.knownSingles && typeof saved.knownSingles === `object`) appState.knownSingles = saved.knownSingles;
+      if (saved.ex1Answers && typeof saved.ex1Answers === `object`) appState.ex1Answers = saved.ex1Answers;
+      if (saved.ex2Answers && typeof saved.ex2Answers === `object`) appState.ex2Answers = saved.ex2Answers;
+      if (saved.ex3Answers && typeof saved.ex3Answers === `object`) appState.ex3Answers = saved.ex3Answers;
+      if (typeof saved.ex1Checked === `boolean`) appState.ex1Checked = saved.ex1Checked;
+      if (typeof saved.ex2Checked === `boolean`) appState.ex2Checked = saved.ex2Checked;
+      if (typeof saved.ex3Checked === `boolean`) appState.ex3Checked = saved.ex3Checked;
+    }
 
     async function initApp() {
-      rebuildDeck();
       if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
         try {
           const saved = await window.notebookAppApi.getAppState();
-          if (saved && typeof saved === `object`) {
-            if (Array.isArray(saved.masteredIds)) appState.masteredIds = saved.masteredIds;
-            if (saved.flashcardMode === `single` || saved.flashcardMode === `pair`) appState.flashcardMode = saved.flashcardMode;
-            if (saved.flashcardDir === `es-uk` || saved.flashcardDir === `uk-es`) appState.flashcardDir = saved.flashcardDir;
-            if (typeof saved.flashcardFilter === `string`) appState.flashcardFilter = saved.flashcardFilter;
-            if (Array.isArray(saved.ex1Answers) && saved.ex1Answers.length === EX1_DATA.length) appState.ex1Answers = saved.ex1Answers;
-            if (typeof saved.ex1Checked === `boolean`) appState.ex1Checked = saved.ex1Checked;
-            if (Array.isArray(saved.ex2Answers) && saved.ex2Answers.length === EX2_DATA.length) appState.ex2Answers = saved.ex2Answers;
-            if (typeof saved.ex2Checked === `boolean`) appState.ex2Checked = saved.ex2Checked;
-            if (Array.isArray(saved.ex3Answers) && saved.ex3Answers.length === EX3_ANSWERS.length) appState.ex3Answers = saved.ex3Answers;
-            if (typeof saved.ex3Checked === `boolean`) appState.ex3Checked = saved.ex3Checked;
-            rebuildDeck();
-          }
+          if (saved) restoreState(saved);
         } catch (err) {
-          // Proceed with default state
+          // Proceed with fresh default state
         }
       }
-      renderAll();
+
+      const btnPairs = document.getElementById(`view-pairs`);
+      const btnSingle = document.getElementById(`view-single`);
+      if (btnPairs) btnPairs.classList.toggle(`is-active`, appState.cardViewMode === `pairs`);
+      if (btnSingle) btnSingle.classList.toggle(`is-active`, appState.cardViewMode === `single`);
+      updateFilterButtons();
+
+      renderFlashcards();
+      renderExercise1();
+      renderExercise2();
+      renderExercise3();
+
+      // Sync mode without overwriting restored state unnecessarily
+      const tabFlash = document.getElementById(`tab-flashcards`);
+      const tabEx = document.getElementById(`tab-exercises`);
+      const panelFlash = document.getElementById(`panel-flashcards`);
+      const panelEx = document.getElementById(`panel-exercises`);
+      if (tabFlash && tabEx && panelFlash && panelEx) {
+        const isFlash = appState.mode === `flashcards`;
+        tabFlash.classList.toggle(`is-active`, isFlash);
+        tabFlash.setAttribute(`aria-selected`, isFlash ? `true` : `false`);
+        tabEx.classList.toggle(`is-active`, !isFlash);
+        tabEx.setAttribute(`aria-selected`, !isFlash ? `true` : `false`);
+        panelFlash.hidden = !isFlash;
+        panelEx.hidden = isFlash;
+      }
+
+      updateMetrics();
+
+      document.addEventListener(`keydown`, function(e) {
+        if (appState.mode !== `flashcards`) return;
+        const activeTag = document.activeElement ? document.activeElement.tagName : ``;
+        if (activeTag === `INPUT` || activeTag === `TEXTAREA` || activeTag === `SELECT`) return;
+        if (e.key === `ArrowLeft`) {
+          e.preventDefault();
+          prevCard();
+        } else if (e.key === `ArrowRight`) {
+          e.preventDefault();
+          nextCard();
+        }
+      });
+
       if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
         window.notebookAppApi.notifyAppReady();
       }
     }
 
-    initApp();
+    document.addEventListener(`DOMContentLoaded`, initApp);
   </script>
 </body>
 </html>
